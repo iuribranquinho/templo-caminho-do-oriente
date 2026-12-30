@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Templo Caminho do Oriente</title>
+<meta name="description" content="Artigos litúrgicos artesanais e leituras de oráculo do Templo de Quimbanda Caminho do Oriente, em Franca, SP.">
+<meta property="og:title" content="Templo de Quimbanda Caminho do Oriente">
+<meta property="og:description" content="Artigos litúrgicos artesanais e leituras de oráculo.">
+<meta property="og:image" content="https://templocaminhodooriente.com.br/img/capa.jpg">
+<meta property="og:url" content="https://templocaminhodooriente.com.br/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://templocaminhodooriente.com.br/">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{--night:#0d0d0e;--blood:#800b13;--gold:#d9ac4c;--paper:#eae4d9;color-scheme:dark;margin:0;background:var(--night);color:var(--paper);font:18px/1.55 'Alegreya Sans',Candara,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:'Grenze Gotisch','Palatino Linotype',serif;font-weight:500;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,8.4vw,116px);line-height:.88}
+h2{font-size:clamp(40px,5vw,60px)}
+h3{font-size:clamp(34px,3.6vw,46px)}
+p{margin:0;max-width:60ch}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{width:min(1240px,100% - max(10vw,36px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:3px;background:var(--gold);color:#1a0d06;font:700 18px/1.2 'Alegreya Sans',Candara,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ecc56d}
+.btn.line{background:#0d0d0e99;color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--paper)}
+.btn.line:hover{background:var(--paper);color:#1a0d06}
+
+header{position:sticky;top:0;z-index:5;background:#0d0d0ef2}
+header .in{display:flex;align-items:center;gap:8px 30px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-size:28px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand img{width:52px;height:52px}
+nav{display:flex;gap:4px 24px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{color:var(--gold)}
+header .btn{min-height:44px;padding:8px 18px;font-size:17px}
+
+.hero{position:relative;overflow:hidden;background:#140607;height:max(560px,min(820px,100svh - 68px))}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;padding-top:clamp(36px,7vh,88px)}
+.hero p{font-size:clamp(19px,1.8vw,23px);max-width:29ch;margin-top:22px;line-height:1.4}
+.hero .kind{margin:0 0 10px;color:var(--gold);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.ask{background:var(--blood);padding-block:clamp(56px,7vw,104px)}
+.ask .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
+.ask .txt{display:grid;gap:20px}
+.ways{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:12px}
+.ways li{border-top:1px solid #eae4d955;padding-top:12px}
+.ways b{display:block;font-size:20px}
+details{border-block:1px solid #eae4d955}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:700;font-size:20px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--gold);font-size:28px;line-height:1}
+details[open] summary::after{content:'\2212'}
+details ul{margin:0 0 12px;padding-left:20px}details p{padding-bottom:16px}
+.pay{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:end}
+.pay span{display:block;font-size:16px}
+.pay strong{font:500 46px/1 'Grenze Gotisch','Palatino Linotype',serif}
+.pay b{user-select:all}
+form{background:var(--night);padding:clamp(20px,3vw,38px);border-radius:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form>*{grid-column:1/-1}
+label{font-weight:500}
+label.f{display:grid;gap:6px;align-content:start}
+small{font-size:15px;color:#bfb6a7;font-weight:400}
+input:not([type=checkbox]){width:100%;min-height:50px;padding:10px 12px;border:1px solid #6d6357;border-radius:3px;background:#1c1a1b;color:var(--paper);font:17px/1.4 'Alegreya Sans',Candara,sans-serif;-webkit-appearance:none;appearance:none}
+.err{color:#ffb4a8;font-weight:500}
+.err:empty{display:none}
+
+.login{padding-block:clamp(36px,6vw,80px);background:var(--blood)}
+.ct{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:24px}.ct p{margin:6px 0 0;overflow-wrap:anywhere}
+.cc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}.login .cc form{max-width:none;width:100%}
+.ped ul{list-style:none;margin:0;padding:0}.ped li{padding:18px 0;border-top:1px solid #eae4d94d}.ped li p{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}.ped h3{margin-bottom:14px}
+.ped .bs{display:flex;flex-wrap:wrap;gap:0 20px}.ped .bs a{display:flex;align-items:center;min-height:44px;font-weight:500}
+@media(max-width:860px){.cc{grid-template-columns:minmax(0,1fr)}}
+.nota{min-height:1.5em}
+.login form{max-width:460px;margin:auto;grid-template-columns:minmax(0,1fr)}
+.goo{background:#fff;color:#1f1f1f;gap:12px}.goo:hover{background:#eee}
+.lnk{justify-self:center;min-height:44px;border:0;background:none;color:var(--paper);font:500 17px/1.3 'Alegreya Sans',Candara,sans-serif;text-decoration:underline;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+
+.items{display:grid;grid-template-columns:1fr 1fr}
+.items article{padding:clamp(28px,5vw,76px) max(5vw,18px,(100vw - 1240px)/2) clamp(44px,5vw,76px);display:grid;gap:16px;align-content:start;justify-items:start}
+.items svg{width:100%;height:clamp(230px,28vw,400px)}
+.hide{background:#4a2415}.clay{background:#a4492a}
+.buy{background:var(--night);padding-block:clamp(48px,5vw,76px)}
+.buy .in{display:flex;flex-wrap:wrap;gap:18px 60px;align-items:center;justify-content:space-between}
+.buy p{font-size:21px}
+.bag{flex:1 1 100%;display:grid;gap:18px;max-width:820px}
+.bag ul{list-style:none;margin:0;padding:0}
+.bag li{display:grid;grid-template-columns:64px minmax(0,1fr) auto 84px;gap:6px 16px;align-items:center;border-top:1px solid #3a3335;padding:12px 0}
+.bag li img{width:64px;height:64px;border-radius:3px}
+.bag li b{display:block;font-size:20px;line-height:1.2}
+.bag li>span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.qt{display:flex;align-items:center}
+.qt button{width:44px;height:44px;border:1px solid #6d6357;border-radius:3px;background:none;color:inherit;font:500 22px/1 'Alegreya Sans',sans-serif;cursor:pointer}
+.qt button:hover{border-color:var(--gold);color:var(--gold)}
+.qt span{min-width:36px;text-align:center}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #3a3335;padding-top:14px;max-width:none}
+.sum span{text-align:left;flex:1 0 auto}
+.sum strong{text-align:right;font:500 clamp(28px,4vw,40px)/1 'Grenze Gotisch','Palatino Linotype',serif;color:var(--gold)}
+.bag .btn{justify-self:start}
+[hidden]{display:none!important}
+
+.shop{background:var(--paper);color:#1a1212;padding-block:clamp(52px,6vw,92px)}
+.shop{padding-top:20px}
+.shop h2{color:var(--blood)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:14px;font-weight:500}
+nav [aria-current]{color:var(--gold)}
+.shop :focus-visible{outline-color:var(--blood)}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(20px,2.6vw,36px);margin-top:36px}
+.dep{margin-top:26px;font-size:clamp(32px,3.4vw,42px)}.shelf+.dep{margin-top:72px;padding-top:36px;border-top:1px solid #1a121240}
+.dep+.shelf{margin-top:22px}
+.prod p{font-size:18px;line-height:1.4}
+.prod{display:flex;flex-direction:column;gap:14px}
+.prod>img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;background:#cfc6b6}
+.prod h3{font-size:38px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.top b{font-size:24px;white-space:nowrap}
+.pics{display:flex;gap:8px}
+.pics button{width:60px;height:60px;padding:0;border:0;border-radius:3px;overflow:hidden;cursor:pointer;background:none}
+.pics img{display:block;width:100%;height:100%;object-fit:cover}
+.pics [aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--blood)}
+.cor{display:flex;flex-wrap:wrap;gap:8px}
+.cor button{min-height:44px;padding:6px 14px;border:1px solid #8b8072;border-radius:3px;background:none;color:inherit;font:500 17px/1.2 'Alegreya Sans',Candara,sans-serif;cursor:pointer}
+.cor button:hover{border-color:var(--blood)}
+.cor [aria-pressed=true]{background:#1a1212;border-color:#1a1212;color:var(--paper)}
+.prod .btn{margin-top:auto;background:var(--blood);color:var(--paper)}
+.prod .btn:hover{background:#5f0a10}
+.bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--gold);color:#1a0d06}
+.bar a{display:flex;justify-content:space-between;align-items:center;min-height:56px;text-decoration:none;font-weight:700;font-size:19px}
+
+.temple{background:var(--paper);color:#1a1212;padding-block:clamp(56px,7vw,104px)}
+.temple .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,6vw,90px)}
+.temple h2{color:var(--blood)}
+.temple .txt{display:grid;align-content:start;gap:20px;font-size:21px}
+.temple h3{color:var(--blood);margin-top:18px}
+.works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;font-size:19px;line-height:1.45}
+.works li{border-top:1px solid #1a121240;padding-top:12px}
+.works b{display:block;font-size:21px}
+.temple .acts{margin-top:8px}
+.temple .btn{background:var(--blood);color:var(--paper)}.temple .btn:hover{background:#5f0a10}
+.temple .btn.line{background:none;color:var(--blood);box-shadow:inset 0 0 0 1.5px var(--blood)}.temple .btn.line:hover{background:var(--blood);color:var(--paper)}
+.temple :focus-visible{outline-color:var(--blood)}
+@media(max-width:520px){.works{grid-template-columns:minmax(0,1fr)}}
+.temple img{width:min(100%,400px);height:auto;margin-top:28px}
+
+footer{background:var(--night);padding-block:clamp(52px,6vw,88px) 28px}
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;align-items:end}
+.tel{font-family:'Grenze Gotisch',serif;font-size:clamp(38px,6vw,72px);line-height:1;color:var(--gold);white-space:nowrap;margin-top:14px}
+.end{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;border-top:1px solid #3a3335;padding-top:20px;margin-top:20px;color:#bfb6a7;font-size:16px}
+.end a{display:inline-flex;align-items:center;min-height:44px;margin-block:-9px}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.6s ease-in-out infinite}
+@keyframes fl{50%{transform:scale(.88,1.1)}}
+
+@media(max-width:1000px){header .in{flex-wrap:wrap;padding-block:8px 2px;gap:0 14px}nav{order:3;width:100%}header .btn{margin-left:auto}}
+@media(max-width:860px){
+ .shelf{grid-template-columns:minmax(0,1fr);max-width:520px}
+ .brand img{width:44px;height:44px}
+ .temple img{width:min(80%,300px)}
+ header .in{flex-wrap:wrap;padding-block:8px 2px;gap:0 14px}
+ nav{order:3;width:100%;gap:22px}
+ html{scroll-padding-top:112px}
+ .hero{height:auto;min-height:max(760px,106vw)}
+ .hero>svg{inset:auto auto 0 50%;width:max(783px,154vw);height:auto;aspect-ratio:16/9;transform:translateX(-67%)}
+ .ask .in,.items,.temple .in,footer .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){.brand{font-size:22px;gap:8px}.brand img{width:38px;height:38px}.bag li{grid-template-columns:56px minmax(0,1fr) auto}.bag li img{width:56px;height:56px}.bag li>.qt{grid-column:2}.bag .btn{width:100%}nav{gap:0 10px;font-size:16px;flex-wrap:wrap}header .btn{padding:8px 13px}.acts .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fl{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="cl" x1="0" x2="1"><stop stop-color="#d9764a"/><stop offset=".45" stop-color="#b24e2b"/><stop offset="1" stop-color="#6b2716"/></linearGradient>
+ <symbol id="jar" viewBox="0 0 200 300">
+  <path d="M78 74C74 100 28 122 24 172c-3 44 30 84 48 98h56c18-14 51-54 48-98-4-50-50-72-54-98z" fill="url(#cl)"/>
+  <path d="M66 268h68l10 22H56z" fill="#7a2f1a"/><path d="M70 60h60l-6 18H76z" fill="#8a381f"/>
+  <path d="M58 62c0-20 24-26 42-26s42 6 42 26z" fill="url(#cl)"/><circle cx="100" cy="28" r="12" fill="#c96339"/>
+  <path d="M30 152c40 14 100 14 140 0M25 172c44 14 106 14 150 0" fill="none" stroke="#6b2716" stroke-width="4"/>
+  <path d="M46 138c-12 20-12 52-2 76" fill="none" stroke="#f3b088" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+ </symbol>
+ <symbol id="bowl" viewBox="0 0 360 150">
+  <path d="M10 34c10 62 70 106 110 106h120c40 0 100-44 110-106z" fill="url(#cl)"/>
+  <ellipse cx="180" cy="34" rx="172" ry="28" fill="#d47a50"/><ellipse cx="180" cy="37" rx="152" ry="20" fill="#5a2012"/>
+  <path d="M34 74c60 24 232 24 292 0" fill="none" stroke="#6b2716" stroke-width="4"/>
+ </symbol>
+</defs></svg>
+
+<header><div class="in">
+ <a class="brand" href="#inicio"><img src="img/brasao-claro.webp" alt="" width="52" height="52">Caminho do Oriente</a>
+ <nav aria-label="Seções"><a href="#consultas">Oráculo</a><a href="#loja">Loja</a><a href="#templo">O Templo</a><a href="#contato">Contato</a><a id="navconta" href="#entrar">Entrar</a><a id="navagenda" href="agenda/index.html" hidden>Agenda</a></nav>
+ <a class="btn" data-msg="Olá! Vim pelo site do Templo Caminho do Oriente." target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+
+<main>
+<section class="hero" id="inicio">
+ <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Estrada que segue entre morros até o sol nascente, com velas, uma quartinha e um alguidar de barro na beira do caminho">
+  <defs>
+   <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#140607"/><stop offset=".3" stop-color="#3a0a10"/><stop offset=".55" stop-color="#921a16"/><stop offset=".68" stop-color="#d9622a"/></linearGradient>
+   <radialGradient id="glow"><stop stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#e8762e" stop-opacity="0"/></radialGradient>
+   <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe7a8"/><stop offset="1" stop-color="#eda53f"/></linearGradient>
+   <linearGradient id="road" x2="0" y2="1"><stop stop-color="#ffcf7d"/><stop offset=".25" stop-color="#c2652f"/><stop offset="1" stop-color="#4c1a14"/></linearGradient>
+   <radialGradient id="cg"><stop stop-color="#ffc861" stop-opacity=".6"/><stop offset="1" stop-color="#ffa13d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <circle cx="1070" cy="560" r="430" fill="url(#glow)"/><circle cx="1070" cy="545" r="128" fill="url(#sun)"/>
+  <path d="M0 520c140-50 240-20 380 20s250-60 400-20 200 70 300 62 220-72 330-60 130 10 190-6v384H0z" fill="#7c1c1a"/>
+  <path d="M0 600c180-70 330-30 520 0s330 34 540 8 330-74 540-28v320H0z" fill="#4b1014"/>
+  <path d="M1052 607c30 30-150 40-190 72s170 40 110 90-330 70-420 131h560c10-60 80-90 60-138s-190-50-160-80 90-40 74-75z" fill="url(#road)"/>
+  <path d="M0 690c200-50 400-20 640 70-60 40-130 80-170 140H0z" fill="#230a0d"/>
+  <path d="M1600 660c-160 0-330 40-450 110 20 50-30 80-46 130h496z" fill="#1c080b"/>
+  <path d="M1150 770c120-70 290-110 450-110" fill="none" stroke="#c2562c" stroke-width="3"/>
+  <path d="M0 690c200-50 400-20 640 70" fill="none" stroke="#7d2a20" stroke-width="3"/>
+  <circle cx="1235" cy="725" r="120" fill="url(#cg)"/><circle cx="1490" cy="700" r="110" fill="url(#cg)"/>
+  <ellipse cx="1350" cy="852" rx="200" ry="14" fill="#0b0304"/>
+  <use href="#jar" x="1352" y="652" width="134" height="201"/><use href="#bowl" x="1160" y="768" width="210" height="88"/>
+  <g fill="#f0e2c8"><path d="M1222 752h26v44h-26zM1478 730h26v116h-26z"/><path d="M1262 764h20v32h-20z" fill="#8e1a1c"/></g>
+  <g fill="#ffd36b"><path class="fl" d="M1235 700c18 24 14 48 0 48s-18-24 0-48z"/><path class="fl" style="animation-delay:-.9s" d="M1272 722c13 18 10 38 0 38s-13-20 0-38z"/><path class="fl" style="animation-delay:-1.6s" d="M1491 676c18 24 14 50 0 50s-18-26 0-50z"/></g>
+ </svg>
+ <div class="in">
+  <p class="kind">Templo de Quimbanda</p>
+  <h1>Caminho<br>do Oriente</h1>
+  <p>Artigos litúrgicos artesanais e leituras de oráculo guiadas pela sabedoria ancestral dos Exus e Pombagiras.</p>
+  <div class="acts"><a class="btn" href="#consultas">Agendar leitura</a><a class="btn line" href="#artigos">Ver artigos</a></div>
+ </div>
+</section>
+
+<section class="ask" id="consultas"><div class="in">
+ <div class="txt">
+  <h2>Leitura de oráculo</h2>
+  <p>Uma forma prática e eficiente de obter orientações espirituais, feita à distância, pelo WhatsApp. O oráculo não é uma ferramenta de adivinhação ou curiosidade: é um canal de orientação espiritual.</p>
+  <ol class="ways">
+   <li><b>Agende e envie suas perguntas</b>Envie as perguntas até 2 horas antes do horário marcado. Seja objetivo e conte o contexto de cada uma, de preferência por áudio.</li>
+   <li><b>Eu realizo a leitura</b>No horário agendado, busco as respostas e orientações que você pediu.</li>
+   <li><b>Você recebe as respostas em áudio</b>Envio vários áudios com todas as respostas e instruções, direto no seu WhatsApp.</li>
+  </ol>
+  <details><summary>O que posso perguntar?</summary>
+   <ul><li>Vida material e financeira</li><li>Caminhos profissionais</li><li>Relacionamentos familiares e afetivos</li><li>Desenvolvimento espiritual</li><li>Situações de dúvida ou desequilíbrio</li><li>Caminhos de estudo e projetos pessoais</li><li>Avaliação de trabalhos espirituais já realizados ou que pretende fazer</li></ul>
+   <p>Quanto mais clara e específica for a pergunta, mais precisa será a resposta.</p></details>
+  <div class="pay"><p><span>Valor da consulta</span><strong>R$ 200,00</strong></p>
+   <p><span>Pix</span><b id="pix">oraculocaminhodooriente@<wbr>gmail.com</b></p>
+   <button class="btn line" type="button" id="copiar">Copiar Pix</button></div>
+ </div>
+ <form id="pedido" novalidate>
+  <h3>Agendar leitura</h3>
+  <label class="f" for="nome">Seu nome completo<input type="text" id="nome" autocomplete="name" aria-describedby="erro"></label>
+  <label class="f" for="mae">Nome completo da sua mãe<input type="text" id="mae" autocomplete="off" aria-describedby="erro"></label>
+  <label class="f" for="nasc">Data de nascimento<input type="text" id="nasc" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="bday"></label>
+  <p class="err" id="erro" role="alert"></p>
+  <a class="btn" id="enviar" target="_blank" rel="noopener">Continuar no WhatsApp</a>
+  <small id="guarda">Nada fica guardado no site. O pedido abre no seu WhatsApp e só segue quando você enviar.</small>
+ </form>
+</div></section>
+
+<section id="artigos" aria-label="Artigos litúrgicos">
+ <div class="items">
+ <article class="hide">
+  <svg viewBox="0 0 600 400" role="img" aria-label="Porta Erin de couro preto, com aba, botão e o brasão do templo carimbado em branco">
+   <path d="M142 40C190 34 410 34 458 40L470 340C471 362 458 374 438 375C350 381 250 381 162 375C142 374 129 362 130 340Z" fill="#2b130a" transform="translate(12 14)"/>
+   <path d="M142 40C190 34 410 34 458 40L470 340C471 362 458 374 438 375C350 381 250 381 162 375C142 374 129 362 130 340Z" fill="#2d292c"/>
+   <path d="M330 36C390 36 430 37 458 40L470 340C471 362 458 374 438 375C400 377 366 379 330 379C362 280 362 130 330 36Z" fill="#211d20"/>
+   <path d="M154 130L144 336C143 352 151 361 166 362C254 367 346 367 434 362C449 361 457 352 456 336L446 130M163 136L154 334C153 346 159 352 170 353C256 358 344 358 430 353C441 352 447 346 446 334L437 136" fill="none" stroke="#978d90" stroke-width="2.6" stroke-dasharray="9 6" stroke-linecap="round"/>
+   <path d="M136 32C190 24 410 24 464 32C468 74 452 104 418 124C370 150 230 150 182 124C148 104 132 74 136 32Z" fill="#120f11" transform="translate(2 9)"/>
+   <path d="M136 32C190 24 410 24 464 32C468 74 452 104 418 124C370 150 230 150 182 124C148 104 132 74 136 32Z" fill="#3a3539"/>
+   <path d="M330 26C390 26 430 27 464 32C468 74 452 104 418 124C394 137 362 143 328 144C342 104 342 64 330 26Z" fill="#2c272b"/>
+   <path d="M147 40C148 74 161 97 190 114C236 137 364 137 410 114C439 97 452 74 453 40M157 40C159 70 171 90 196 105C240 126 360 126 404 105C429 90 441 70 443 40" fill="none" stroke="#978d90" stroke-width="2.6" stroke-dasharray="9 6" stroke-linecap="round"/>
+   <circle cx="301" cy="80" r="21" fill="#120f11"/><circle cx="300" cy="76" r="21" fill="#4d464b"/><circle cx="300" cy="76" r="14" fill="#3a3539"/><path d="M286 70C289 64 294 61 300 61" fill="none" stroke="#b9aeb1" stroke-width="3.5" stroke-linecap="round"/>
+   <image href="img/brasao-carimbo.webp" x="202" y="152" width="196" height="196"/>
+  </svg>
+  <h3>Artigos em couro</h3><p><b>De macumbeiro para macumbeiro.</b> Artigos religiosos em couro, criados por quem vive o fundamento e conhece as necessidades de quem trabalha. Cada peça foi pensada para servir melhor a nós.</p><p>Precisa de algo personalizado? Me chame no WhatsApp e faço do seu jeito.</p>
+  <a class="btn" href="#loja">Abrir a loja</a>
+ </article>
+ <article class="clay">
+  <svg viewBox="0 -26 600 426" role="img" aria-label="Bandeja de cerâmica em forma de lua, esmaltada em vinho, com vela, copo, charuto e incenso">
+   <ellipse cx="306" cy="352" rx="232" ry="30" fill="#5a2012"/>
+   <ellipse cx="308" cy="212" rx="58" ry="12" fill="#7d3018"/>
+   <path d="M168 128C72 158 58 288 160 335C240 376 360 376 440 335C542 288 528 158 432 128C418 123 409 132 412 148C420 202 366 234 300 234C234 234 180 202 188 148C191 132 182 123 168 128Z" fill="#c9b48c" stroke="#c9b48c" stroke-width="12" stroke-linejoin="round" transform="translate(0 13)"/>
+   <path d="M168 128C72 158 58 288 160 335C240 376 360 376 440 335C542 288 528 158 432 128C418 123 409 132 412 148C420 202 366 234 300 234C234 234 180 202 188 148C191 132 182 123 168 128Z" fill="#f3e7cb" stroke="#f3e7cb" stroke-width="12" stroke-linejoin="round"/>
+   <path d="M168 128C72 158 58 288 160 335C240 376 360 376 440 335C542 288 528 158 432 128C418 123 409 132 412 148C420 202 366 234 300 234C234 234 180 202 188 148C191 132 182 123 168 128Z" fill="#6d1a20"/>
+   <path d="M432 128C528 158 542 288 440 335C400 356 350 366 300 366C356 330 392 290 398 206C409 190 415 170 412 148C409 132 418 123 432 128Z" fill="#53131a"/>
+   <path d="M122 214C112 262 142 304 196 324M150 206C146 246 164 276 200 294M352 340C400 334 442 312 462 276" fill="none" stroke="#8f2d32" stroke-width="5" stroke-linecap="round"/>
+   <path d="M104 236C104 212 112 192 126 176" fill="none" stroke="#e7a9a0" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+   <path d="M264 62V206C264 219 336 219 336 206V62Z" fill="#f1ebdf"/><path d="M308 62V216C324 215 336 212 336 206V62Z" fill="#d8cdbb"/>
+   <ellipse cx="300" cy="62" rx="36" ry="10" fill="#fffaf0"/><path d="M300 62V50" stroke="#3a2418" stroke-width="3"/>
+   <path class="fl" d="M300 10C312 26 314 34 312 42C310 52 290 52 288 42C286 34 288 26 300 10Z" fill="#ffd36b"/>
+   <path d="M441 176L470 34" stroke="#d99a45" stroke-width="10" stroke-linecap="round"/><path d="M470 34L472 25" stroke="#fff0dc" stroke-width="10" stroke-linecap="round"/>
+   <path d="M474 14C466 2 486 -8 476 -22" fill="none" stroke="#f3e7cb" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+   <path d="M422 186C424 172 430 164 441 164C452 164 458 172 460 186C450 194 432 194 422 186Z" fill="#8f2d32"/>
+   <path d="M104 262L180 96" stroke="#3a0d12" stroke-width="24" stroke-linecap="round" opacity=".5" transform="translate(6 8)"/>
+   <path d="M104 262L180 96" stroke="#7b4a28" stroke-width="24" stroke-linecap="round"/><path d="M99 256L174 92" stroke="#a56a3d" stroke-width="5" stroke-linecap="round"/>
+   <path d="M157 146L168 122" stroke="#17120f" stroke-width="26"/><path d="M160 139L165 129" stroke="#d9ac4c" stroke-width="26"/>
+   <path d="M108 218C116 204 136 210 142 226" fill="none" stroke="#8f2d32" stroke-width="9" stroke-linecap="round"/>
+   <path d="M196 212L210 306C212 324 280 324 282 306L296 212Z" fill="#fff" opacity=".2"/><path d="M208 294L210 306C212 324 280 324 282 306L284 294C270 302 222 302 208 294Z" fill="#fff" opacity=".35"/>
+   <path d="M196 212L210 306C212 324 280 324 282 306L296 212" fill="none" stroke="#fff6e8" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="246" cy="212" rx="50" ry="13" fill="#ffffff22" stroke="#fff6e8" stroke-width="3.5"/>
+   <path d="M212 236L220 288" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  </svg>
+  <h3>Artigos em cerâmica</h3><p><b>Do barro para o trabalho.</b> Peças autorais em cerâmica, criadas e feitas à mão por mim. Bandeja para charuto, copo, vela e incenso, incensário e bowl, pensados para o uso de quem trabalha.</p><p>Precisa de outro tamanho ou formato? Me chame no WhatsApp e faço do seu jeito.</p>
+  <a class="btn" href="#ceramica">Abrir a loja</a>
+ </article></div>
+</section>
+
+<section class="shop" id="loja" aria-labelledby="lojat" hidden><div class="in">
+ <a class="back" href="#artigos">Voltar ao site</a>
+ <h2 id="lojat">Loja</h2>
+ <h3 class="dep">Artigos em couro</h3>
+ <div class="shelf" id="prat"></div>
+ <h3 class="dep" id="ceramica">Artigos em cerâmica</h3>
+ <div class="shelf" id="pratc"></div>
+</div></section>
+
+<section class="buy" id="sacola" aria-label="Seu pedido" hidden><div class="in">
+ <div class="bag" id="bag" hidden><h2>Seu pedido</h2><ul id="itens"></ul>
+  <p class="sum"><span>Total das peças</span><strong id="total"></strong></p>
+  <label class="f" for="detalhe">Quer algo personalizado? Conte aqui (opcional)<input type="text" id="detalhe" maxlength="300" autocomplete="off"></label>
+  <p id="marca" hidden>Mande a imagem do seu brasão na mesma conversa do WhatsApp.</p>
+  <a class="btn" id="pedir" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a></div>
+ <p>Há peças de pronta entrega e peças feitas sob encomenda. O frete é combinado pelo WhatsApp.</p>
+ <a class="btn" id="encomenda" data-msg="Olá! Vim pelo site e gostaria de fazer uma encomenda." target="_blank" rel="noopener">Fazer encomenda</a></div>
+</section>
+
+<section class="temple" id="templo"><div class="in"><div><h2>O Templo</h2><img src="img/brasao-escuro.webp" width="900" height="900" loading="lazy" alt="Brasão do Templo de Quimbanda Caminho do Oriente: dois tridentes cruzados, luas, estrelas e ondas dentro de um círculo"></div><div>
+ <div class="txt"><p>O Templo de Quimbanda Caminho do Oriente fica em Franca, SP. Praticamos a Quimbanda Mussurumin, sob a direção do Nganga Njenjiwaboio, sacerdote de Quimbanda sob a tutela de Exu do Oriente.</p>
+ <p>Tudo começa pela consulta ao oráculo. É ele quem mostra qual espírito se dispõe a agir na sua causa e quais elementos usar. Por isso não existe receita pronta: cada trabalho espiritual é feito conforme a sua consulta.</p>
+ <h3>Trabalhos que realizamos</h3>
+ <ul class="works"><li><b>Prosperidade</b>Abertura de caminhos para o dinheiro e as oportunidades.</li><li><b>Quebra de demanda</b>Corta influências negativas e energias enviadas contra você.</li><li><b>Amor</b>Trabalhos de reaproximação e adoçamento para casais.</li><li><b>Cura emocional</b>Para as emoções que pesam e travam a vida.</li><li><b>Alimentação de entidades</b>Para qualquer entidade: Exus, Pombagiras, Pretos Velhos, Caboclos, Baianos e outras.</li><li><b>Banhos e tinturas de ervas</b>Preparados para cada pessoa e para cada função.</li></ul>
+ <h3>Rituais coletivos</h3>
+ <p>São exclusivos para clientes do templo. Um exemplo é o Ritual de Clareza Mental, na força de Exu Kaminaloa, com acompanhamento por fotos e vídeos.</p>
+ <div class="acts"><a class="btn" href="#consultas">Agendar leitura</a><a class="btn line" href="https://www.instagram.com/njenjiwaboio/" target="_blank" rel="noopener">Ver no Instagram</a></div></div></div></div></section>
+<section class="login" id="entrar" aria-labelledby="entrart" hidden><div class="in">
+ <form id="acesso" novalidate>
+  <h2 id="entrart">Entrar</h2>
+  <p id="entrartx">Entre para guardar seus dados e acompanhar seus pedidos.</p>
+  <button type="button" class="btn goo" id="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10.1 10.1 0 0 1-4.4 6.6v5.5h7.1c4.200-3.800 6.600-9.500 6.600-16.100z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.500-3.800-12.200-9H4.500v5.700A22 22 0 0 0 24 46z"/><path fill="#FBBC05" d="M11.800 28.300a13.200 13.200 0 0 1 0-8.500v-5.700H4.500a22 22 0 0 0 0 19.800z"/><path fill="#EA4335" d="M24 10.800c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300A22 22 0 0 0 4.500 14.100l7.300 5.700c1.700-5.200 6.500-9 12.200-9z"/></svg>Entrar com Google</button>
+  <label class="f" for="nomec" id="nomecl" hidden>Seu nome<input type="text" id="nomec" autocomplete="name" maxlength="120"></label>
+  <label class="f" for="email">E-mail<input type="email" id="email" autocomplete="username"></label>
+  <label class="f" for="senha">Senha<input type="password" id="senha" autocomplete="current-password"></label>
+  <p class="err" id="aviso" role="alert"></p>
+  <button class="btn" id="logar">Entrar</button>
+  <button type="button" class="lnk" id="trocar">Não tenho conta: criar agora</button>
+  <button type="button" class="lnk" id="esqueci">Esqueci minha senha</button>
+ </form></div></section>
+<section class="login" id="conta" aria-labelledby="contat" hidden><div class="in">
+ <div class="ct"><div><h2 id="contat">Minha conta</h2><p id="contae"></p></div><button type="button" class="lnk" id="sair">Sair</button></div>
+ <div class="cc">
+ <form id="dados" novalidate>
+  <h3>Meus dados</h3>
+  <label class="f" for="d-nome">Nome completo<input type="text" id="d-nome" autocomplete="name" maxlength="120"></label>
+  <label class="f" for="d-tel">WhatsApp<input type="tel" id="d-tel" autocomplete="tel" maxlength="30"></label>
+  <label class="f" for="d-nasc">Data de nascimento<input type="text" id="d-nasc" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="bday"></label>
+  <label class="f" for="d-mae">Nome completo da sua mãe<input type="text" id="d-mae" autocomplete="off" maxlength="120"></label>
+  <label class="f" for="d-endereco">Endereço de entrega<input type="text" id="d-endereco" autocomplete="street-address" maxlength="300"></label>
+  <p class="err" id="d-msg" role="status"></p>
+  <button class="btn" id="d-salvar">Salvar dados</button>
+  <small>Todos os campos são opcionais. Eles preenchem o agendamento da leitura para você. Só você e o templo veem.</small>
+  <button type="button" class="lnk" id="apagar">Apagar minha conta</button>
+ </form>
+ <div class="ped"><h3>Meus pedidos</h3><p id="p-vazio" hidden>Você ainda não fez pedidos por esta conta.</p><ul id="p-lista"></ul></div>
+ </div></div></section>
+</main>
+
+<footer id="contato"><div class="in">
+ <div><h2>Fale com o templo</h2><p class="tel" id="tel"></p></div>
+ <a class="btn" data-msg="Olá! Vim pelo site do Templo Caminho do Oriente." target="_blank" rel="noopener">Abrir no WhatsApp</a>
+ <div class="end"><span>© 2026 Templo de Quimbanda Caminho do Oriente</span><span>Laroyê!</span></div>
+</div></footer>
+<div class="bar" id="bar" hidden><a class="in" href="#sacola"><span id="resumo" role="status"></span><span>Ver pedido</span></a></div>
+
+<script>
+{
+ // Único lugar para trocar o WhatsApp do templo: país + DDD + número.
+ const FONE='5516991313365';
+const $=i=>document.getElementById(i);
+ const link=t=>`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`;
+ $('tel').textContent=FONE.replace(/^55(\d\d)(\d{5})(\d{4})$/,'($1) $2-$3');
+ document.querySelectorAll('[data-msg]').forEach(a=>a.href=link(a.dataset.msg));
+
+ // Produtos da loja. Para acrescentar um: copie uma linha, troque nome, preço e fotos (pasta img).
+ const LOJA=[
+  // extra = quanto custa a mais com o brasão do cliente. Cada cor: [nome, fotos lisas, fotos com o brasão do templo].
+  {id:'patua',nome:'Patuá',preco:35,extra:5,cores:[['Marrom',['patua-marrom-lisa'],['patua-marrom-templo']],['Preto',['patua-preto-2-lisa','patua-preto-lisa'],['patua-preto-2-templo','patua-preto-templo']]]},
+  {id:'erin',nome:'Porta Erin',preco:35,extra:5,cores:[['Branco com preto','erin-branco'],['Preto com vermelho','erin-preto-vermelho'],['Preto com costura preta','erin-preto'],['Vermelho com preto','erin-vermelho']].map(([n,f])=>[n,[f+'-lisa-1',f+'-lisa-2'],[f+'-1',f+'-2']])},
+  {id:'oraculo',nome:'Porta Oráculo',preco:80,extra:0,cores:[['Preto',['oraculo-preto-lisa','oraculo-preto-2-lisa'],['oraculo-preto-templo','oraculo-preto-2-templo']],['Branco',['oraculo-branco-lisa'],['oraculo-branco-templo']],['Branco com vermelho',['oraculo-branco-vermelho-lisa'],['oraculo-branco-vermelho-templo']],['Vermelho',['oraculo-vermelho-lisa'],['oraculo-vermelho-templo']]]},
+  // Cerâmica: sem preço definido (preco:null), o site mostra "Valor a combinar".
+  {id:'lua',dep:'pratc',nome:'Bandeja Lua',preco:150,texto:'Apoio para charuto, furo para incenso e lugar para o copo. A vela ou o seu assentamento fica no vão da lua.',cores:[['',['lua-1','lua-2','lua-3']]]},
+  {id:'incensario',dep:'pratc',nome:'Incensário',preco:65,texto:'Incensário e cinzeiro na mesma peça: suporte para incenso de vareta no centro e apoios na borda. Cerâmica esmaltada.',cores:[['',['incensario-1','incensario-2','incensario-3']]]},
+  {id:'tigela',dep:'pratc',nome:'Bowl vermelho',preco:85,texto:'Bowl esmaltado em vermelho, de borda orgânica.',cores:[['',['tigela-1','tigela-2']]]}
+ ];
+ const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\s/g,' ');
+ const foto=n=>`img/${n}.webp`;
+ let sacola={};
+ try{const g=JSON.parse(localStorage.getItem('sacola'));for(const k in g){const [i,c,b]=k.split('|'),p=LOJA.find(p=>p.id==i);if(p?.cores[c]&&(!b||p.extra!=null)&&g[k]>0&&g[k]<100)sacola[k]=g[k]|0}}catch{}
+ let textoPedido='',sacolaVisivel=false,atual='home';
+ const barra=()=>{$('bar').hidden=sacolaVisivel||atual=='entrar'||atual=='conta'||!Object.keys(sacola).length};
+ const mostrar=()=>{
+  try{localStorage.setItem('sacola',JSON.stringify(sacola))}catch{}
+  let total=0,n=0,semPreco=0,marca=0;const linhas=[];
+  const valor=(v,q)=>v==null?'a combinar':real(v*q);
+  $('itens').innerHTML=Object.entries(sacola).map(([k,q])=>{
+   const [i,c,b]=k.split('|'),p=LOJA.find(p=>p.id==i),v=p.preco==null?null:p.preco+(b?p.extra:0),fs=p.cores[c][b?2:1],cor=[p.cores[c][0],p.extra!=null&&(b?'com o seu brasão':'sem brasão')].filter(Boolean).join(', ');total+=(v||0)*q;n+=q;if(v==null)semPreco+=q;if(b)marca=1;
+   const nome=p.nome+(cor?` (${cor.toLowerCase()})`:'');linhas.push(`${q}x ${nome}: ${valor(v,q)}`);
+   return `<li><img src="${foto(fs[0])}" alt=""><span><b>${p.nome}</b>${cor}</span><span class="qt"><button type="button" data-k="${k}" data-d="-1" aria-label="Tirar um: ${nome}">\u2212</button><span>${q}</span><button type="button" data-k="${k}" data-d="1" aria-label="Mais um: ${nome}">+</button></span><span>${valor(v,q)}</span></li>`}).join('');
+  $('bag').hidden=!n;$('encomenda').hidden=!!n;
+  const soma=!semPreco?real(total):total?`${real(total)} + peças a combinar`:'A combinar';
+  $('total').textContent=soma;
+  $('resumo').textContent=n?`${n} ${n>1?'peças':'peça'}, ${soma[0]=='A'?'valor a combinar':soma}`:'';
+  $('marca').hidden=!marca;
+  const d=$('detalhe').value.trim();
+  textoPedido=['Olá! Vim pelo site e quero fazer este pedido:','',...linhas,'',`Total das peças: ${soma[0]=='A'?'a combinar':soma} (frete a combinar)`,...(d?[`Personalização: ${d}`]:[])].join('\n');$('pedir').href=link(textoPedido);
+  barra();
+ };
+ for(const p of LOJA){
+  const el=document.createElement('article');el.className='prod';let c=0,f=0,m=0;
+  const ver=()=>{
+   const cor=p.cores[c][0],fs=p.cores[c][m?2:1];
+   const im=el.querySelector('img');im.src=foto(fs[f]);im.alt=`${p.nome}${cor?' '+cor.toLowerCase():''}, foto ${f+1} de ${fs.length}`;
+   el.querySelector('.pics').innerHTML=fs.map((x,i)=>`<button type="button" data-f="${i}" aria-pressed="${i==f}" aria-label="Ver foto ${i+1}"><img src="${foto(x)}" alt=""></button>`).join('');
+   el.querySelector('.top b').textContent=p.preco==null?'Valor a combinar':real(p.preco+(m?p.extra:0));
+   const nt=el.querySelector('.nota');if(nt)nt.textContent=m?'Foto de exemplo com o brasão do templo. Na sua peça vai o seu.':'';
+   el.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));
+   el.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c));
+  };
+  el.innerHTML=`<img width="900" height="900"><div class="pics"></div><div class="top"><h3>${p.nome}</h3><b></b></div>${p.texto?`<p>${p.texto}</p>`:''}${p.cores.length>1?`<div class="cor" role="group" aria-label="Cor">${p.cores.map(([n],i)=>`<button type="button" data-c="${i}">${n}</button>`).join('')}</div>`:''}${p.extra!=null?`<div class="cor" role="group" aria-label="Brasão"><button type="button" data-m="0">Sem brasão</button><button type="button" data-m="1">Com o seu brasão${p.extra?` (+ ${real(p.extra)})`:''}</button></div><p class="nota" aria-live="polite"></p>`:''}<button type="button" class="btn">Colocar no pedido</button>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.f){f=+b.dataset.f;ver();el.querySelector(`[data-f="${f}"]`).focus()}
+   else if(b.dataset.c){c=+b.dataset.c;f=0;ver()}
+   else if(b.dataset.m){m=+b.dataset.m;f=0;ver()}
+   else{const k=p.id+'|'+c+(m?'|1':'');sacola[k]=Math.min(99,(sacola[k]||0)+1);mostrar();b.textContent='Colocado no pedido';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Colocar no pedido',1800)}
+  });
+  ver();$(p.dep||'prat').append(el);
+ }
+ $('itens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {k,d}=b.dataset;sacola[k]=Math.min(99,sacola[k]+ +d);if(!sacola[k])delete sacola[k];mostrar();$('itens').querySelector(`[data-k="${k}"][data-d="${d}"]`)?.focus()});
+ $('detalhe').addEventListener('input',mostrar);
+ new IntersectionObserver(([x])=>{sacolaVisivel=x.isIntersecting;barra()},{rootMargin:'0px 0px -80px'}).observe($('sacola'));
+ mostrar();
+
+ // Telas: #loja, #sacola e #ceramica abrem a loja; #entrar abre o login; qualquer outro endereço, a página inicial.
+ const telaDe=h=>['#loja','#sacola','#ceramica'].includes(h)?'loja':h=='#entrar'?'entrar':h=='#conta'?'conta':'home';
+ const tela=h=>{
+  atual=telaDe(h);const l=atual=='loja';
+  for(const s of document.querySelectorAll('main>section'))s.hidden=atual!=telaDe('#'+s.id);
+  const m=document.querySelector('nav a[href="#loja"]');l?m.setAttribute('aria-current','page'):m.removeAttribute('aria-current');
+  const alvo=['#loja','#entrar','#conta'].includes(h)||h.length<2?null:$(h.slice(1));
+  barra();if(atual=='conta')verConta();
+  alvo?alvo.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'});
+ };
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const h=a.getAttribute('href');if(telaDe(h)==atual)return;
+  e.preventDefault();try{history.pushState(null,'',h)}catch{}tela(h);
+ });
+ addEventListener('popstate',()=>{if(telaDe(location.hash)!=atual)tela(location.hash)});
+
+ // Contas. O Firebase só é baixado quando alguém vai entrar ou já entrou neste aparelho.
+ const ERROS={'sem-config':'Nesta prévia o login não funciona. Teste pelo site no seu PC.','permission-denied':'Sua conta saiu. Entre de novo.','auth/invalid-credential':'E-mail ou senha não conferem.','auth/wrong-password':'E-mail ou senha não conferem.','auth/user-not-found':'E-mail ou senha não conferem.','auth/invalid-email':'Confira o e-mail.','auth/email-already-in-use':'Este e-mail já tem conta. Entre com ele ou use "Esqueci minha senha".','auth/weak-password':'Use uma senha com pelo menos 6 caracteres.','auth/requires-recent-login':'Por segurança, saia, entre de novo e apague a conta em seguida.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos.','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere e tente de novo.','auth/popup-closed-by-user':'A janela do Google foi fechada antes do fim.','auth/cancelled-popup-request':''};
+ const erro=e=>ERROS[e?.code]??'Não deu certo. Confira a internet e tente de novo.';
+ const nuvem=async()=>{if(!(await import('./agenda/config.js')).FIREBASE_CONFIG)throw{code:'sem-config'};return import('./agenda/nuvem.js')};
+ let conta=null,meu={};
+ const menu=t=>{const c=$('navconta');c.textContent=t?(matchMedia('(max-width:420px)').matches?'Conta':'Minha conta'):'Entrar';c.href=t?'#conta':'#entrar';$('navagenda').hidden=t!='dono';
+  $('guarda').textContent=t?'O pedido fica guardado em Minha conta e abre no seu WhatsApp. Ele só segue quando você enviar.':'Nada fica guardado no site. O pedido abre no seu WhatsApp e só segue quando você enviar.'};
+ const preencher=()=>{for(const [a,b] of [['nome','nome'],['mae','mae'],['nasc','nasc']])if(!$(a).value&&meu[b])$(a).value=meu[b];montar()};
+ const ligar=async(n,c)=>{conta=c;menu(c&&(c.dono?'dono':'cliente'));if(c){meu=await n.dados().catch(()=>({}));if(!meu.nome&&c.nome)meu.nome=c.nome;preencher()}};
+ const ir=h=>{try{history.replaceState(null,'',h)}catch{}tela(h)};
+ const acesso=async(f,ok)=>{
+  const bs=$('acesso').querySelectorAll('button');bs.forEach(b=>b.disabled=true);$('aviso').textContent='';
+  try{const n=await nuvem(),x=await f(n);await ok(n,x)}catch(e){$('aviso').textContent=erro(e)}
+  bs.forEach(b=>b.disabled=false)};
+ const entrou=async(n,c)=>{await ligar(n,c);$('senha').value='';ir('#inicio');scrollTo({top:0,behavior:'instant'})};
+ let nova=false;
+ const modo=v=>{nova=v;$('entrart').textContent=$('logar').textContent=v?'Criar conta':'Entrar';$('nomecl').hidden=!v;$('esqueci').hidden=v;$('trocar').textContent=v?'Já tenho conta: entrar':'Não tenho conta: criar agora';$('senha').autocomplete=v?'new-password':'current-password';$('aviso').textContent=''};
+ $('trocar').addEventListener('click',()=>modo(!nova));
+ // Baixa antes do toque: o Safari bloqueia a janela do Google se ela demorar a abrir.
+ $('navconta').addEventListener('click',()=>{nuvem().catch(()=>{})});
+ $('google').addEventListener('click',()=>acesso(n=>n.entrarGoogle(),entrou));
+ $('acesso').addEventListener('submit',e=>{e.preventDefault();
+  if(nova&&!$('nomec').value.trim()){$('aviso').textContent='Escreva seu nome.';return}
+  if(!$('email').value.trim()||!$('senha').value){$('aviso').textContent='Escreva o e-mail e a senha.';return}
+  acesso(n=>nova?n.criarConta($('nomec').value,$('email').value,$('senha').value):n.entrarSenha($('email').value,$('senha').value),entrou)});
+ $('esqueci').addEventListener('click',()=>{
+  if(!$('email').value.trim()){$('aviso').textContent='Escreva seu e-mail no campo acima e toque aqui de novo.';$('email').focus();return}
+  acesso(n=>n.mandarSenha($('email').value),()=>{$('aviso').textContent='Se houver uma conta com este e-mail, a mensagem para trocar a senha chega em instantes.'})});
+
+ const CAMPOS=['nome','tel','nasc','mae','endereco'];
+ const verPedidos=async n=>{
+  const l=await n.pedidos();$('p-vazio').hidden=!!l.length;$('p-lista').textContent='';
+  for(const p of l){const li=document.createElement('li'),b=document.createElement('b'),t=document.createElement('p'),d=document.createElement('div'),a=document.createElement('a'),x=document.createElement('button');
+   b.textContent=`${p.tipo=='oraculo'?'Leitura de oráculo':'Loja'}, ${new Date(p.criadoEm).toLocaleDateString('pt-BR')}`;t.textContent=p.texto.split('\n').slice(2).join('\n');
+   a.href=link(p.texto);a.target='_blank';a.rel='noopener';a.textContent='Abrir no WhatsApp';x.type='button';x.className='lnk';x.textContent='Tirar da lista';
+   x.addEventListener('click',async()=>{x.disabled=true;try{await n.apagarPedido(p.id);await verPedidos(n)}catch{x.disabled=false}});
+   d.className='bs';d.append(a,x);li.append(b,t,d);$('p-lista').append(li)}
+ };
+ const verConta=async()=>{
+  try{const n=await nuvem();if(!conta)await ligar(n,await n.sessao());if(!conta){if(atual=='conta')ir('#entrar');return}
+   $('contae').textContent=conta.email;$('apagar').hidden=conta.dono;for(const c of CAMPOS)$('d-'+c).value=meu[c]||'';await verPedidos(n)}
+  catch(e){if(e?.code=='sem-config')ir('#entrar');$('d-msg').textContent=erro(e)}};
+ $('dados').addEventListener('submit',async e=>{e.preventDefault();const d={};for(const c of CAMPOS)d[c]=$('d-'+c).value.trim();
+  if(d.nasc&&!nascOk(d.nasc)){$('d-msg').textContent='Confira a data de nascimento: use dia, mês e ano, como 05/09/1990.';$('d-nasc').focus();return}
+  $('d-salvar').disabled=true;try{await(await nuvem()).salvarDados(d);meu=d;preencher();$('d-msg').textContent='Dados salvos.'}catch(x){$('d-msg').textContent=erro(x)}$('d-salvar').disabled=false});
+ $('dados').addEventListener('input',()=>{$('d-msg').textContent=''});
+ const saiu=()=>{conta=null;meu={};menu('');for(const i of ['nome','mae','nasc',...CAMPOS.map(c=>'d-'+c)])$(i).value='';$('p-lista').textContent='';montar();ir('#inicio')};
+ $('sair').addEventListener('click',async()=>{try{await(await nuvem()).sair()}catch{}saiu()});
+ $('apagar').addEventListener('click',async e=>{const b=e.currentTarget;
+  if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar a conta, os dados e os pedidos. Não dá para desfazer.';setTimeout(()=>{delete b.dataset.ok;b.textContent='Apagar minha conta'},8000);return}
+  b.disabled=true;try{await(await nuvem()).apagarConta();saiu()}catch(x){$('d-msg').textContent=erro(x)}b.disabled=false});
+ // Guarda na conta o pedido que a pessoa abriu no WhatsApp (uma vez por texto).
+ let ultimo='';
+ const guardar=(tipo,texto)=>{if(!conta||texto==ultimo)return;ultimo=texto;nuvem().then(n=>n.guardarPedido({tipo,texto:texto.slice(0,4000)})).catch(()=>{ultimo=''})};
+ $('pedir').addEventListener('click',()=>guardar('loja',textoPedido));
+
+ const form=$('pedido');
+ let textoLeitura='';
+ const montar=()=>{
+  const l=['Olá! Quero agendar uma leitura de oráculo.','',`Nome completo: ${$('nome').value.trim()}`,`Nome completo da mãe: ${$('mae').value.trim()}`];
+  l.push(`Data de nascimento: ${$('nasc').value}`);
+  textoLeitura=l.join('\n');$('enviar').href=link(textoLeitura);
+ };
+ const nascOk=v=>{const m=v.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);if(!m)return false;const x=new Date(m[3],m[2]-1,m[1]);return x.getMonth()==m[2]-1&&x.getDate()==m[1]&&x<=new Date()&&m[3]>=1900};
+ for(const i of ['nasc','d-nasc'])$(i).addEventListener('input',e=>{if(e.inputType?.startsWith('delete'))return;const n=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=[n.slice(0,2),n.slice(2,4),n.slice(4)].filter(Boolean).join('/')});
+ form.addEventListener('input',()=>{$('erro').textContent='';montar()});
+ form.addEventListener('submit',e=>{e.preventDefault();$('enviar').click()});
+ $('enviar').addEventListener('click',e=>{
+  montar();
+  const [campo,msg]=!$('nome').value.trim()?['nome','Escreva seu nome completo para continuar.']
+   :!$('mae').value.trim()?['mae','Escreva o nome completo da sua mãe para continuar.']
+   :!$('nasc').value?['nasc','Escreva sua data de nascimento para continuar.']
+   :!nascOk($('nasc').value)?['nasc','Confira a data de nascimento: use dia, mês e ano, como 05/09/1990.']:[];
+  if(campo){e.preventDefault();$('erro').textContent=msg;$(campo).focus()}else guardar('oraculo',textoLeitura)
+ });
+ montar();
+ // Quem já entrou neste aparelho continua conectado.
+ let antes='';try{antes=localStorage.getItem('conta')}catch{}
+ if(antes){menu(antes);nuvem().then(async n=>ligar(n,await n.sessao())).catch(()=>{})}
+ if(atual=='home'&&telaDe(location.hash)!='home')tela(location.hash);
+ $('copiar').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('pix').textContent);b.textContent='Pix copiado'}catch{getSelection().selectAllChildren($('pix'));b.textContent='Selecionado: copie'}setTimeout(()=>b.textContent='Copiar Pix',2500)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not(#senha),textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

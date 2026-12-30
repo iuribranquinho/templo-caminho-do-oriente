@@ -1,1 +1,3 @@
-# templo-caminho-do-oriente
+# Templo de Quimbanda Caminho do Oriente
+
+Site do templo: https://templocaminhodooriente.com.br

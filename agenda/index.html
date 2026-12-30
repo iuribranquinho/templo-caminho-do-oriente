@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Agenda de consultas</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../img/icone.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap">
+<style>
+/* Mesmas cores e letras do site: noite, sangue, ouro e papel */
+:root{color-scheme:dark;--night:#0d0d0e;--blood:#800b13;--gold:#d9ac4c;--paper:#eae4d9;--g:'Grenze Gotisch','Palatino Linotype',serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{--bg:var(--night);--ink:var(--paper);--soft:#bfb6a7;--sand:#1c1a1b;--line:#6d6357;--ac:var(--gold);--btn:var(--gold);--bt:#1a0d06;--bad:#ffb4a8;margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:18px/1.5 'Alegreya Sans',Candara,'Segoe UI',sans-serif;overflow-x:clip}
+main{--bg:#f6f1e8;--ink:#1a1212;--soft:#5f534c;--sand:#f6f1e8;--line:#c4b8a6;--ac:#800b13;--btn:#800b13;--bt:#fff;--bad:#a01019;color:var(--ink);color-scheme:light}
+h1,h2,h3,legend,.brand{font-family:var(--g);font-weight:500;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:3px;background:none;padding:8px 16px;font-weight:500}
+button:hover{border-color:var(--ac)}
+button:disabled{opacity:.55}
+.main{background:var(--btn);border-color:var(--btn);color:var(--bt);font-weight:700}
+.quiet,.bad{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:3px}
+.quiet{color:var(--ac)}.bad{color:var(--bad)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}main :focus-visible{outline-color:var(--blood)}.band :focus-visible{outline-color:var(--gold)}
+.in{width:min(1240px,100% - max(10vw,36px));margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:#0d0d0ef2}
+header .in{display:flex;align-items:center;gap:8px 30px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-size:28px;line-height:1.02;text-decoration:none;margin-right:auto;white-space:nowrap;color:inherit}
+.brand img{width:52px;height:52px}
+nav{display:flex;gap:4px 24px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:inherit;font-weight:400}
+nav a:hover,nav [aria-current]{color:var(--gold)}
+#sair{border-color:var(--paper);font-size:17px}#sair:hover{background:var(--paper);color:#1a0d06}
+.band{background:var(--blood);color:var(--paper);--ink:var(--paper);--soft:#eed9d0;--line:#eae4d980;--ac:var(--paper)}
+.tit{padding-block:clamp(28px,4vw,52px) 22px}
+.tit .in{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 40px}
+h1{font-size:clamp(44px,6vw,76px);line-height:.95}
+.tabs{display:flex;gap:10px}
+.tabs button{min-height:48px;padding-inline:22px;font-size:19px}
+.tabs [aria-selected=true]{background:var(--night);border-color:var(--night);color:var(--gold)}
+.sem{padding-block:0 clamp(26px,3vw,40px)}
+.pap{padding-block:26px 72px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.week{border-top:1px solid #eae4d955;padding-top:20px}
+.week h2{font-size:clamp(26px,3vw,36px);flex:1}
+.sq{width:44px;padding:0;font-size:24px;line-height:1;flex:none}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;gap:14px 28px}
+.sum b{display:block;font:500 clamp(28px,4.4vw,50px)/1 var(--g)}
+.sum span{font-size:17px;color:var(--soft)}
+input,select,textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:3px;background:var(--sand);padding:10px 12px;font-size:17px}
+textarea{min-height:88px;resize:vertical}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;margin:0;accent-color:var(--gold);flex:none}
+.day{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.day:first-child{border-top:0}
+.day .d{text-align:center;line-height:1.1;font-size:16px;color:var(--soft);padding-block:4px}
+.day .d b{display:block;font:500 34px/1 var(--g);color:var(--ink)}
+.day.today .d{background:var(--blood);color:#fff;border-radius:3px;padding-block:6px 8px}.day.today .d b{color:#fff}
+.day .add{padding:0;font-size:24px;line-height:1;color:var(--ac)}
+.free{color:var(--soft);padding-top:12px;font-size:17px}
+.card{display:block;width:100%;text-align:start;font-weight:400;margin-bottom:8px;padding:11px 14px;line-height:1.35;overflow-wrap:anywhere;background:var(--bg)}
+.card b{font-weight:700}.card small{display:block;font-size:16px;color:var(--soft)}
+.card .v{color:var(--ac);font-weight:700}
+.card.off{opacity:.65;text-decoration:line-through}
+@media(min-width:900px){#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.day{grid-template-columns:minmax(0,1fr) 44px;gap:12px 6px;border:0;border-left:1px solid var(--line);align-content:start;padding:0 10px}.day:first-child{border-left:0;padding-left:0}.day:last-child{padding-right:0}.day .d{grid-row:1}.day .add{grid-row:1;grid-column:2}.day .l{grid-column:1/-1;min-height:260px}.card{padding:10px}}
+dialog{border:0;padding:0;margin:auto;width:min(640px,100%);max-width:100%;max-height:100%;height:auto;background:var(--night);color:var(--paper);border-radius:4px;color-scheme:dark}
+dialog::backdrop{background:#0d0d0ecc}
+@media(max-width:640px){dialog{width:100%;height:100%;border-radius:0}}
+.top{position:sticky;top:0;background:var(--blood);color:var(--paper);--line:#eae4d980;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 24px;z-index:2}
+.top h2{flex:1;font-size:32px;overflow-wrap:anywhere}
+.body{padding:22px 24px 30px;display:grid;gap:18px}
+label,.lab{font-weight:500;display:block}label>input,label>select,label>textarea{margin-top:6px;font-weight:400}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk>input{margin:0}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 0;display:grid;gap:12px}
+legend{float:left;width:100%;font-size:28px;padding:0}legend+*{clear:both}
+.body h3{font-size:28px!important}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;padding-bottom:12px;border-bottom:1px solid #6d635799}
+.tr .chk{justify-content:start}.tr .bad{justify-self:end}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:20px}
+#sug{display:flex;flex-wrap:wrap;gap:8px}#sug:not(:empty){margin-top:10px}
+.msg{color:var(--bad);font-weight:500;margin:0}.msg:empty{display:none}
+#status{padding-top:20px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.foot .main{flex:1;min-height:50px}
+.empty{padding:12px 0;margin-top:14px}
+.empty h3{font-size:32px;margin-bottom:8px}.empty p{margin:0}
+#list{margin-top:18px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}#list .card{margin:0;min-height:66px}
+#files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.file{background:var(--sand);border-radius:3px;overflow:hidden;font-size:16px;display:flex;flex-direction:column}
+.file img,.file video{width:100%;height:140px;object-fit:cover;display:block}
+.file.wide{grid-column:1/-1}.file img.gr{height:auto;object-fit:contain}.file audio{width:100%}
+.file p{margin:0;padding:8px 10px 0;overflow-wrap:anywhere;flex:1}
+.pick{position:relative;overflow:hidden;display:grid;place-items:center;min-height:50px;border-radius:3px;background:var(--gold);color:#1a0d06;font-weight:700}
+.pick input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer;margin:0}.pick:focus-within{outline:3px solid var(--paper);outline-offset:3px}
+a{color:var(--ac);font-weight:500}
+details{border-block:1px solid var(--line);margin-top:34px;padding-bottom:0}details[open]{padding-bottom:18px}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--ac);font-size:28px;line-height:1}details[open] summary::after{content:'\2212'}
+@media(max-width:1000px){header .in{flex-wrap:wrap;padding-block:8px 2px;gap:0 14px}nav{order:3;width:100%}}
+@media(max-width:420px){.brand{font-size:22px;gap:8px}.brand img{width:38px;height:38px}nav{gap:0 10px;font-size:16px;flex-wrap:wrap}.body{padding-inline:18px}.top{padding-left:18px}.sum{gap:14px}.sum span{font-size:16px}}
+@media(max-width:560px){.tabs{width:100%}.tabs button{flex:1;padding-inline:8px}.week h2{flex:1 0 100%;order:-1}.week .sq:last-child{margin-left:0}#now{flex:1}}
+</style>
+</head>
+<body hidden>
+<header><div class="in">
+<a class="brand" href="../index.html"><img src="../img/brasao-claro.webp" alt="" width="52" height="52">Caminho do Oriente</a>
+<nav aria-label="Seções do site"><a href="../index.html#consultas">Oráculo</a><a href="../index.html#loja">Loja</a><a href="../index.html#templo">O Templo</a><a href="../index.html#contato">Contato</a><a href="../index.html#conta" id="cta">Minha conta</a><a href="index.html" aria-current="page">Agenda</a></nav>
+<button type="button" id="sair">Sair</button>
+</div></header>
+<main>
+<div class="band tit"><div class="in"><h1>Agenda</h1>
+<div class="tabs" role="tablist"><button role="tab" id="tab-agenda" aria-selected="true">Consultas</button><button role="tab" id="tab-clientes" aria-selected="false">Clientes</button></div></div></div>
+<div class="in"><p class="msg" id="status" role="status"></p></div>
+<section id="agenda">
+<div class="band sem"><div class="in"><div class="row week"><button class="sq" id="prev" aria-label="Semana anterior">‹</button><h2 id="wk"></h2><button id="now">Hoje</button><button class="sq" id="next" aria-label="Próxima semana">›</button></div>
+<div class="sum"><div><span>Na semana</span><b id="s1">…</b></div><div><span>Recebido</span><b id="s2">…</b></div><div><span>A receber</span><b id="s3">…</b></div></div>
+</div></div>
+<div class="in pap"><div id="days"></div></div>
+</section>
+<section id="clientes" hidden><div class="in pap">
+<div class="row"><input id="busca" type="search" placeholder="Buscar por nome ou telefone" aria-label="Buscar cliente" style="flex:1"><button class="main" id="novo-cli">Novo cliente</button></div>
+<div id="list"></div>
+<details><summary>Trazer dados da agenda antiga</summary>
+<p>Na agenda antiga, abra Clientes e toque em "Copiar meus dados para o site". Depois cole aqui.</p>
+<textarea id="traz" aria-label="Dados copiados da agenda antiga" autocomplete="off"></textarea>
+<div class="row" style="margin-top:8px"><button type="button" class="main" id="trazer">Trazer dados</button><span id="traz-m" role="status"></span></div></details>
+</div></section>
+</main>
+
+<dialog id="dc" aria-labelledby="dc-t"><div class="top"><h2 id="dc-t">Nova consulta</h2><button type="button" data-x>Fechar</button></div>
+<form class="body" id="fc">
+<div><label>Cliente<input id="c-nome" autocomplete="off" required placeholder="Nome do cliente"></label><div id="sug"></div></div>
+<label id="c-tel-l">WhatsApp do cliente novo (opcional)<input id="c-tel" type="tel" autocomplete="off" placeholder="11 99999-0000"></label>
+<div class="two"><label>Dia<input id="c-data" type="date" required></label><label>Hora<input id="c-hora" type="time" required></label></div>
+<div class="two"><label>Valor da consulta<input id="c-valor" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>Situação<select id="c-status"><option value="agendada">Agendada</option><option value="realizada">Realizada</option><option value="cancelada">Cancelada</option></select></label></div>
+<label class="chk"><input id="c-pago" type="checkbox">Consulta paga</label>
+<fieldset><legend>Trabalhos que saíram no oráculo</legend><div id="trs" style="display:grid;gap:10px"></div><button type="button" id="add-tr" >Adicionar trabalho</button><div class="tot"><span>Total</span><span id="tot"></span></div></fieldset>
+<label>Anotações<textarea id="c-obs"></textarea></label>
+<p class="msg" id="c-msg" role="alert"></p>
+<div class="foot"><button class="main" id="c-save">Salvar consulta</button><button type="button" id="c-ficha">Ficha do cliente</button><button type="button" class="bad" id="c-del">Apagar</button></div>
+</form></dialog>
+
+<dialog id="dk" aria-labelledby="dk-t"><div class="top"><h2 id="dk-t">Cliente</h2><button type="button" data-x>Fechar</button></div>
+<div class="body"><form id="fk" style="display:grid;gap:14px">
+<label>Nome<input id="k-nome" required autocomplete="off"></label>
+<div class="two"><label>WhatsApp<input id="k-tel" type="tel" autocomplete="off" placeholder="11 99999-0000"></label><label>Nascimento<input id="k-nasc" type="date"></label></div>
+<label>Anotações<textarea id="k-obs"></textarea></label>
+<p class="msg" id="k-msg" role="alert"></p>
+<div class="foot"><button class="main" id="k-save">Salvar cliente</button><button type="button" id="k-marcar">Marcar consulta</button></div>
+</form>
+<div id="k-mais" style="display:grid;gap:14px">
+<p id="k-wa" style="margin:0"></p>
+<fieldset><legend>Fotos, áudios e arquivos</legend><div id="files"></div>
+<label class="pick"><span id="up-t">Anexar foto ou áudio</span><input id="k-file" type="file" multiple accept="image/*,audio/*,video/mp4,video/webm,application/pdf,.opus,.ogg,.m4a,.mp3"></label>
+<p class="msg" id="up-msg" role="alert"></p></fieldset>
+<div><h3 style="font-size:19px;margin-bottom:8px">Consultas e trabalhos</h3><p id="k-sum" style="margin:0 0 8px"></p><div id="k-hist"></div></div>
+<button class="bad" id="k-del">Apagar cliente e anexos</button>
+</div></div></dialog>
+
+<script type="module">
+import {FIREBASE_CONFIG} from './config.js';
+const paraLogin=()=>location.replace('../index.html#entrar');
+if(!FIREBASE_CONFIG)paraLogin();else{
+const nuvem=await import('./nuvem.js');
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const day=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),monday=d=>plus(d,-((d.getDay()+6)%7));
+const br=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:Number.isInteger(Number(n)||0)?0:2});
+const num=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Math.round((parseFloat(s)||0)*100)/100};
+const show=n=>n?Number(n).toLocaleString('pt-BR',{useGrouping:false,minimumFractionDigits:Number.isInteger(+n)?0:2}):'';
+const plain=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const dm=s=>day(s).toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'}).replace(/ de /g,' ');
+const itens=c=>[{valor:c.valor,pago:c.pago},...(c.trabalhos||[])];
+const soma=(cs,f=()=>true)=>cs.filter(c=>c.status!=='cancelada').flatMap(itens).filter(f).reduce((a,t)=>a+(Number(t.valor)||0),0);
+let db,week=monday(new Date()),cli=[],con=[],ane=[],ready=0,curC=null,curK=null,busy=false,filesSig='';
+const nomeDe=c=>cli.find(k=>k.id===c.clienteId)?.nome||c.clienteNome||'Sem nome';
+const err=e=>({'resource-exhausted':'O limite grátis de hoje acabou. Tente amanhã ou apague anexos antigos.','permission-denied':'Sua conta saiu. Entre de novo para salvar.'})[e?.code]||'Não consegui salvar. Confira a internet e tente de novo.';
+const retry=async f=>{for(let i=0;;i++)try{return await f()}catch(e){if(i>4||!['resource-exhausted','unavailable','aborted'].includes(e?.code))throw e;await new Promise(r=>setTimeout(r,800*2**i+Math.random()*400))}};
+// toque duplo para apagar
+const twice=(b,f)=>{const t=b.textContent;let on=0;b.onclick=()=>{if(!on){on=1;b.textContent='Toque de novo para apagar';setTimeout(()=>{on=0;b.textContent=t},4000)}else{on=0;b.textContent=t;f()}}};
+
+function card(c,comData){const t=(c.trabalhos||[]).map(x=>x.nome).filter(Boolean).join(', '),v=itens(c).reduce((a,x)=>a+(Number(x.valor)||0),0),dev=itens(c).filter(x=>!x.pago).reduce((a,x)=>a+(Number(x.valor)||0),0);
+return `<button class="card ${c.status==='cancelada'?'off':''}" data-c="${esc(c.id)}"><b>${comData?esc(dm(c.data))+', ':''}${esc(c.hora)}</b> ${comData?'':esc(nomeDe(c))}${t?`<small>${esc(t)}</small>`:''}<small>${v?`<span class="v">${esc(br(v))}</span>${dev&&c.status!=='cancelada'?(dev===v?', a receber':', falta '+esc(br(dev))):', pago'}`:'Sem valor'}${c.status==='realizada'?', realizada':''}</small></button>`}
+function agenda(){
+ const fim=plus(week,6),a=iso(week),z=iso(fim),m=d=>d.toLocaleDateString('pt-BR',{month:'long'}),w=con.filter(c=>c.data>=a&&c.data<=z),hoje=iso(new Date());
+ $('wk').textContent=(m(week)===m(fim)?week.getDate():week.getDate()+' de '+m(week))+' a '+fim.getDate()+' de '+m(fim);
+ if(ready&2){$('s1').textContent=br(soma(w));$('s2').textContent=br(soma(w,t=>t.pago));$('s3').textContent=br(soma(w,t=>!t.pago))}
+ $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=plus(week,i),k=iso(d),l=w.filter(c=>c.data===k).sort((x,y)=>String(x.hora).localeCompare(String(y.hora)));
+ return `<div class="day ${k===hoje?'today':''}"><div class="d">${d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}<b>${d.getDate()}</b></div><div class="l">${l.map(c=>card(c)).join('')||`<div class="free">${ready&2?'Livre':'Carregando…'}</div>`}</div><button class="sq add" data-d="${k}" aria-label="Marcar consulta em ${esc(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}">+</button></div>`}).join('')}
+function lista(){const q=plain($('busca').value),dig=q.replace(/\D/g,''),l=cli.filter(k=>plain(k.nome).includes(q)||dig&&String(k.tel||'').replace(/\D/g,'').includes(dig)).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR'));
+ $('list').innerHTML=l.map(k=>{const cs=con.filter(c=>c.clienteId===k.id),dev=soma(cs,t=>!t.pago),n=ane.filter(a=>a.clienteId===k.id).length;return `<button class="card" data-k="${esc(k.id)}"><b>${esc(k.nome)}</b><small>${k.tel?esc(k.tel)+', ':''}${cs.length} ${cs.length===1?'consulta':'consultas'}${n?', '+n+(n===1?' anexo':' anexos'):''}</small>${dev?`<small class="v">A receber ${esc(br(dev))}</small>`:''}</button>`}).join('')||(ready&1?`<div class="empty" style="grid-column:1/-1"><h3>${q?'Ninguém com esse nome':'Nenhum cliente ainda'}</h3><p>${q?'Confira a busca ou cadastre um cliente novo.':'Cadastre aqui, ou marque uma consulta com um nome novo e a ficha é criada sozinha.'}</p></div>`:'')}
+function draw(){agenda();lista();if($('dk').open&&curK)ficha()}
+function aba(n){for(const x of['agenda','clientes']){$(x).hidden=x!==n;$('tab-'+x).setAttribute('aria-selected',x===n)}}
+
+// consulta
+const lerTr=()=>[...document.querySelectorAll('.tr')].map(r=>({nome:r.querySelector('.n').value.trim(),valor:num(r.querySelector('.vv').value),pago:r.querySelector('.p').checked})).filter(t=>t.nome||t.valor);
+const total=()=>{$('tot').textContent=br(num($('c-valor').value)+lerTr().reduce((a,t)=>a+t.valor,0))};
+function addTr(t={}){const r=document.createElement('div');r.className='tr';r.innerHTML='<input class="n" placeholder="Qual trabalho" aria-label="Nome do trabalho" autocomplete="off"><input class="vv" inputmode="decimal" placeholder="R$" aria-label="Valor do trabalho" autocomplete="off"><label class="chk"><input class="p" type="checkbox">Pago</label><button type="button" class="bad">Tirar</button>';
+ r.querySelector('.n').value=t.nome||'';r.querySelector('.vv').value=show(t.valor);r.querySelector('.p').checked=!!t.pago;r.querySelector('.bad').onclick=()=>{r.remove();total()};$('trs').append(r);return r}
+const achar=n=>cli.find(k=>plain(k.nome)===plain(n));
+function sug(){const q=plain($('c-nome').value),ex=achar(q);$('c-tel-l').hidden=!!ex||!q;$('c-ficha').hidden=!ex;
+ $('sug').innerHTML=q&&!ex?cli.filter(k=>plain(k.nome).includes(q)).slice(0,5).map(k=>`<button type="button" data-s="${esc(k.id)}">${esc(k.nome)}</button>`).join(''):''}
+function abrirC(c={}){curC=c.id||null;$('dc-t').textContent=curC?'Consulta':'Nova consulta';$('c-nome').value=c.clienteId||c.clienteNome?nomeDe(c):'';$('c-tel').value=c.tel||'';$('c-data').value=c.data??iso(new Date());$('c-hora').value=c.hora||'';$('c-valor').value=show(c.valor);$('c-status').value=c.status||'agendada';$('c-pago').checked=!!c.pago;$('c-obs').value=c.obs||'';$('trs').textContent='';(c.trabalhos||[]).forEach(addTr);$('c-del').hidden=!curC;$('c-msg').textContent='';sug();total();if(!$('dc').open)$('dc').showModal();$('dc').scrollTop=0}
+const formC=()=>({id:curC,clienteNome:$('c-nome').value,tel:$('c-tel').value,data:$('c-data').value,hora:$('c-hora').value,valor:num($('c-valor').value),status:$('c-status').value,pago:$('c-pago').checked,obs:$('c-obs').value,trabalhos:lerTr()});
+$('fc').onsubmit=async e=>{e.preventDefault();if(busy)return;const f=formC(),nome=f.clienteNome.trim();if(!nome)return;
+ if(!db||!(ready&1))return void($('c-msg').textContent='Ainda carregando seus dados. Tente em alguns segundos.');
+ busy=true;$('c-save').disabled=true;$('c-msg').textContent='';
+ try{let k=achar(nome);if(!k){const r=db.collection('clientes').doc();k={id:r.id,nome,tel:f.tel.trim(),nasc:'',obs:'',criadoEm:new Date().toISOString()};const{id,...d}=k;await retry(()=>r.set(d));if(!cli.some(x=>x.id===id))cli.push(k)}
+  const{id,tel,...d}=f,r=id?db.doc('consultas/'+id):db.collection('consultas').doc();const old=con.find(c=>c.id===id);
+  await retry(()=>r.set({...d,clienteId:k.id,clienteNome:k.nome,criadoEm:old?.criadoEm||new Date().toISOString()}));
+  week=monday(day(f.data));$('dc').close();draw()}catch(e){$('c-msg').textContent=err(e)}busy=false;$('c-save').disabled=false};
+$('fc').addEventListener('input',e=>{if(e.target.id==='c-nome')sug();total()});
+$('sug').onclick=e=>{const k=cli.find(k=>k.id===e.target.dataset.s);if(k){$('c-nome').value=k.nome;sug()}};
+$('add-tr').onclick=()=>addTr().querySelector('.n').focus();
+$('c-ficha').onclick=()=>{const k=achar($('c-nome').value);if(k)abrirK(k)};
+twice($('c-del'),async()=>{try{await retry(()=>db.doc('consultas/'+curC).delete());$('dc').close()}catch(e){$('c-msg').textContent=err(e)}});
+
+// cliente
+function abrirK(k={}){curK=k.id||null;filesSig='';$('dk-t').textContent=k.nome||'Novo cliente';$('k-nome').value=k.nome||'';$('k-tel').value=k.tel||'';$('k-nasc').value=k.nasc||'';$('k-obs').value=k.obs||'';$('k-msg').textContent=$('up-msg').textContent='';$('k-mais').hidden=$('k-marcar').hidden=!curK;if(curK)ficha();if(!$('dk').open)$('dk').showModal();$('dk').scrollTop=0}
+function ficha(){const k=cli.find(x=>x.id===curK);if(!k)return;const cs=con.filter(c=>c.clienteId===k.id).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
+ let t=String(k.tel||'').replace(/\D/g,'');if(t.length===10||t.length===11)t='55'+t;$('k-wa').innerHTML=t.length>=12?`<a href="https://wa.me/${t}" target="_blank" rel="noopener">Abrir conversa no WhatsApp</a>`:'';
+ $('k-sum').textContent=cs.length?`Total ${br(soma(cs))}, recebido ${br(soma(cs,t=>t.pago))}, a receber ${br(soma(cs,t=>!t.pago))}.`:'Nenhuma consulta ainda.';
+ $('k-hist').innerHTML=cs.map(c=>card(c,true)).join('');
+ const l=ane.filter(a=>a.clienteId===k.id).sort((a,b)=>String(b.criadoEm).localeCompare(String(a.criadoEm))),s=k.id+l.map(a=>a.id).join();if(s===filesSig)return;filesSig=s;$('files').textContent='';
+ for(const a of l){const d=document.createElement('div'),mini=/^data:image\/jpeg;base64,[\w+/=]+$/.test(a.mini||'')?a.mini:'';d.className='file'+(a.tipo==='audio'?' wide':'');
+  d.innerHTML=(mini?`<img src="${mini}" alt="${esc(a.nome)}">`:'')+`<p>${esc(a.nome)}<br>${esc(new Date(a.criadoEm).toLocaleDateString('pt-BR'))}</p><button class="quiet o">${a.tipo==='audio'?'Ouvir':'Abrir'}</button><button class="bad">Apagar</button>`;
+  const o=d.querySelector('.o');if(o)o.onclick=async()=>{o.disabled=true;o.textContent='Abrindo…';try{const p=[];for(let i=0;i<a.partes;i++){const x=await retry(()=>db.doc(`anexos/${a.id}/partes/p${i}`).get());if(!x.exists)throw 0;p.push(Uint8Array.from(atob(x.data().b),c=>c.charCodeAt(0)))}const url=URL.createObjectURL(new Blob(p,{type:a.mime}));
+   if(a.tipo==='foto'){d.querySelector('img')?.remove();const im=new Image;im.src=url;im.alt=a.nome;im.className='gr';d.classList.add('wide');d.prepend(im);o.remove()}
+   else if(a.tipo==='arquivo'){const l=document.createElement('a');l.href=url;l.target='_blank';l.download=a.nome;l.textContent='Baixar arquivo';l.style.padding='10px';o.replaceWith(l)}
+   else{const au=document.createElement(a.tipo==='video'?'video':'audio');au.controls=true;au.playsInline=true;au.src=url;if(a.tipo==='video'){d.classList.add('wide');au.style.height='auto'}o.replaceWith(au);au.play().catch(()=>{})}}catch(e){o.disabled=false;o.textContent='Não abriu. Tentar de novo'}};
+  twice(d.querySelector('.bad'),()=>apagaA(a).catch(e=>$('up-msg').textContent='Não consegui apagar. Tente de novo.'));$('files').append(d)}}
+async function apagaA(a){await retry(()=>db.doc('anexos/'+a.id).delete());for(let i=0;i<(a.partes||0);i++)await retry(()=>db.doc(`anexos/${a.id}/partes/p${i}`).delete());}
+$('fk').onsubmit=async e=>{e.preventDefault();if(busy)return;const nome=$('k-nome').value.trim(),dup=achar(nome);if(!nome)return;
+ if(!db||!(ready&1))return void($('k-msg').textContent='Ainda carregando seus dados. Tente em alguns segundos.');
+ if(dup&&dup.id!==curK)return void($('k-msg').textContent='Já existe um cliente com esse nome. Acrescente o sobrenome para diferenciar.');
+ busy=true;$('k-save').disabled=true;$('k-msg').textContent='';const r=curK?db.doc('clientes/'+curK):db.collection('clientes').doc(),old=cli.find(k=>k.id===curK);
+ const d={nome,tel:$('k-tel').value.trim(),nasc:$('k-nasc').value,obs:$('k-obs').value,criadoEm:old?.criadoEm||new Date().toISOString()};
+ try{await retry(()=>r.set(d));const novo=!curK;cli=cli.filter(k=>k.id!==r.id).concat({id:r.id,...d});if(novo)abrirK({id:r.id,...d});else $('dk').close();draw()}catch(e){$('k-msg').textContent=err(e)}busy=false;$('k-save').disabled=false};
+$('k-marcar').onclick=()=>{const id=curK;$('dk').close();abrirC({clienteId:id})};
+twice($('k-del'),async()=>{const id=curK;try{for(const a of ane.filter(a=>a.clienteId===id))await apagaA(a);await retry(()=>db.doc('clientes/'+id).delete());$('dk').close()}catch(e){$('up-msg').textContent='Não consegui apagar tudo. Tente de novo.'}});
+
+// anexos: tudo vai em pedaços para o banco (o plano grátis não tem armazenamento de arquivos)
+async function menor(f,lado=1600,q=.85){try{const b=await createImageBitmap(f),s=Math.min(1,lado/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(),'image/jpeg',q))}catch{return null}}
+const extAudio={opus:'audio/ogg',ogg:'audio/ogg',oga:'audio/ogg',mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',amr:'audio/amr'};
+const b64=async b=>{const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+async function anexar(f,cid){const ext=f.name.split('.').pop().toLowerCase(),base={clienteId:cid,nome:f.name,criadoEm:new Date().toISOString()};
+ const audio=extAudio[ext]||f.type.startsWith('audio/'),tipo=audio?'audio':f.type.startsWith('image/')?'foto':f.type.startsWith('video/')?'video':'arquivo';
+ const b=tipo==='foto'?await menor(f)||f:f,mini=tipo==='foto'?await menor(f,300,.7):null;
+ const capa=mini?'data:image/jpeg;base64,'+await b64(mini):'';
+ if(b.size>5e6)throw{m:tipo==='audio'?'Áudio grande demais. O limite é 5 MB, cerca de 30 minutos de áudio do WhatsApp.':'Arquivo grande demais. O limite é 5 MB.'};
+ const r=db.collection('anexos').doc(),n=Math.ceil(b.size/18e4);
+ for(let i=0;i<n;i++){const x=await b64(b.slice(i*18e4,(i+1)*18e4));await retry(()=>r.collection('partes').doc('p'+i).set({b:x}))}
+ await retry(()=>r.set({...base,tipo,mime:audio&&extAudio[ext]||b.type||f.type,partes:n,tam:b.size,...(capa?{mini:capa}:{})}))}
+$('k-file').onchange=async e=>{const fs=[...e.target.files],cid=curK;e.target.value='';if(!fs.length||!db||!cid)return;$('k-file').disabled=true;$('up-msg').textContent='';let bad='';
+ for(const[i,f]of fs.entries()){$('up-t').textContent=`Enviando ${i+1} de ${fs.length}…`;try{await anexar(f,cid)}catch(x){bad=f.name+': '+(x?.m||err(x))}}
+ $('up-t').textContent='Anexar foto ou áudio';$('up-msg').textContent=bad;$('k-file').disabled=false};
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if('x'in s)b.closest('dialog').close();else if(s.d)abrirC({data:s.d});else if(s.k)abrirK(cli.find(k=>k.id===s.k));else if(s.c){const c=con.find(c=>c.id===s.c);if($('dk').open)$('dk').close();if(c)abrirC(c)}});
+$('dk').addEventListener('close',()=>document.querySelectorAll('audio,video').forEach(a=>a.pause()));
+$('tab-agenda').onclick=()=>aba('agenda');$('tab-clientes').onclick=()=>aba('clientes');
+$('prev').onclick=()=>{week=plus(week,-7);agenda()};$('next').onclick=()=>{week=plus(week,7);agenda()};$('now').onclick=()=>{week=monday(new Date());agenda()};
+$('novo-cli').onclick=()=>abrirK();$('busca').oninput=lista;
+
+// traz clientes e consultas da agenda antiga; o que já existe aqui não é trocado
+$('trazer').onclick=async()=>{const m=$('traz-m'),b=$('trazer');let d;
+ try{d=JSON.parse($('traz').value);if(d.agenda!==1||!Array.isArray(d.clientes)||!Array.isArray(d.consultas))throw 0}catch{m.textContent='Isto não parece ser a cópia da agenda. Copie de novo e cole aqui.';return}
+ if((ready&3)!==3){m.textContent='Espere a agenda carregar e tente de novo.';return}
+ b.disabled=true;let n=0,q=0;
+ try{for(const [col,lista,tem] of [['clientes',d.clientes,cli],['consultas',d.consultas,con]]){const ja=new Set(tem.map(x=>x.id));
+   for(const {id,...x} of lista)if(typeof id==='string'&&/^[\w-]{1,100}$/.test(id)&&!ja.has(id)){await retry(()=>db.doc(col+'/'+id).set(x));col==='clientes'?n++:q++}}
+  $('traz').value='';m.textContent=n+q?`Pronto: ${n} clientes e ${q} consultas vieram para cá.`:'Nada novo: tudo já estava aqui.'}
+ catch(e){m.textContent='Parou no meio. Toque em "Trazer dados" de novo para continuar.'}
+ b.disabled=false};
+if(matchMedia('(max-width:420px)').matches)$('cta').textContent='Conta';
+$('sair').onclick=async()=>{await nuvem.sair();paraLogin()};
+let u=null;try{u=await nuvem.sessao();if(u&&!u.dono){u=null;location.replace('../index.html');await new Promise(()=>{})}}catch(e){{document.body.hidden=false;$('status').textContent='Não consegui abrir a agenda. Confira a internet e recarregue a página.'}}
+if(u){
+ document.body.hidden=false;db=nuvem.db;agenda();lista();nuvem.aoSair(paraLogin);
+ const timer=setTimeout(()=>$('status').textContent='Ainda não consegui carregar seus dados. Confira a internet.',10000);
+ const ouvir=(n,bit,put)=>db.collection(n).onSnapshot(s=>{put(s.docs.map(d=>({...d.data(),id:d.id})));if(!s.metadata.fromCache||s.size)ready|=bit;if(!s.metadata.fromCache&&(ready&3)===3){clearTimeout(timer);$('status').textContent=''}draw()},()=>{clearTimeout(timer);$('status').textContent='A conexão com seus dados caiu. Recarregue a página.'});
+ ouvir('clientes',1,x=>cli=x);ouvir('consultas',2,x=>con=x);ouvir('anexos',4,x=>ane=x);
+}else if(document.body.hidden)paraLogin();
+}
+</script>
+</body></html>
