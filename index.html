@@ -169,6 +169,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;a
  html{scroll-padding-top:112px}
  .hero{height:auto;min-height:max(760px,106vw)}
  .hero>svg{inset:auto auto 0 50%;width:max(783px,154vw);height:auto;aspect-ratio:16/9;transform:translateX(-67%)}
+ @media(max-width:480px){.hero>svg{left:100%;transform:translateX(-92%)}}
  .ask .in,.items,.temple .in,footer .in{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:420px){.brand{font-size:22px;gap:8px}.brand img{width:38px;height:38px}.bag li{grid-template-columns:56px minmax(0,1fr) auto}.bag li img{width:56px;height:56px}.bag li>.qt{grid-column:2}.bag .btn{width:100%}nav{gap:0 10px;font-size:16px;flex-wrap:wrap}header .btn{padding:8px 13px}.acts .btn{width:100%}}
@@ -185,10 +186,29 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;a
   <path d="M30 152c40 14 100 14 140 0M25 172c44 14 106 14 150 0" fill="none" stroke="#6b2716" stroke-width="4"/>
   <path d="M46 138c-12 20-12 52-2 76" fill="none" stroke="#f3b088" stroke-width="6" stroke-linecap="round" opacity=".7"/>
  </symbol>
- <symbol id="bowl" viewBox="0 0 360 150">
-  <path d="M10 34c10 62 70 106 110 106h120c40 0 100-44 110-106z" fill="url(#cl)"/>
-  <ellipse cx="180" cy="34" rx="172" ry="28" fill="#d47a50"/><ellipse cx="180" cy="37" rx="152" ry="20" fill="#5a2012"/>
-  <path d="M34 74c60 24 232 24 292 0" fill="none" stroke="#6b2716" stroke-width="4"/>
+ <symbol id="pade" viewBox="0 0 640 420">
+  <path d="M516 180Q566 237 606 262Q581 222 524 172z" fill="#a9532a"/><path d="M512 193Q553 254 590 282Q570 240 520 187z" fill="#c9713a"/><path d="M505 207Q537 265 568 292Q555 253 515 201z" fill="#a9532a"/><path d="M556 212L597 253M547 229L583 273M534 241L562 283" stroke="#2a100c" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M98 268h464c-10 78-96 138-160 138H258c-64 0-150-60-160-138z" fill="url(#cl)"/>
+  <ellipse cx="330" cy="268" rx="236" ry="34" fill="#d47a50"/><ellipse cx="330" cy="268" rx="212" ry="24" fill="#3d140c"/>
+  <path d="M128 270C122 190 176 118 262 100c30-18 96-18 128 0 92 14 150 84 146 168-60 24-330 26-408 2z" fill="#b2582c"/>
+  <path d="M262 100c30-18 96-18 128 0 60 10 106 42 130 84-60-34-120-44-190-40-60 2-110 14-154 42 16-44 46-76 86-86z" fill="#cd7540"/>
+  <path d="M286 92c-8-18-2-32 14-36 0 12 6 18 14 22 2-16 14-24 28-22-4 12 0 22 8 34z" fill="#8f4322"/>
+  <path d="M94 268c0 16 100 36 236 36s236-20 236-36c4 6 4 14 0 20-16 20-124 34-236 34S110 308 94 288c-4-6-4-14 0-20z" fill="#c4683f"/>
+  <path d="M112 294c50 16 130 24 218 24s168-8 218-24" fill="none" stroke="#6b2716" stroke-width="4"/>
+  <path d="M191 192Q103 284 62 352Q123 301 201 200z" fill="#c9713a"/><path d="M201 202Q120 301 84 372Q141 317 211 210z" fill="#e0935a"/><path d="M213 211Q140 312 110 384Q162 326 223 217z" fill="#c9713a"/><path d="M224 217Q162 317 138 386Q184 329 236 223z" fill="#e0935a"/><path d="M236 221Q183 311 166 374Q206 323 248 227z" fill="#b85f2e"/><path d="M140 262L75 336M155 276L96 355M173 285L121 367M191 290L147 369M210 287L174 359" stroke="#2a100c" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M176 186c50-40 118-44 150-14 6 34-26 70-70 80-44 8-84-20-80-66z" fill="#c4683a"/>
+  <path d="M196 184c36-22 80-26 112-10M194 204c36-20 78-22 108-8M202 224c28-14 60-16 84-6" fill="none" stroke="#e39a63" stroke-width="5" stroke-linecap="round"/>
+  <path d="M322 168c40-30 116-26 150 8 18 22 14 52-6 66-46 20-118 16-146-8-14-22-14-48 2-66z" fill="#d07a43"/>
+  <path d="M340 180l-14 44M364 172l-10 46M392 168l-2 40M420 172l10 38M446 182l18 38" stroke="#8f4322" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M362 232c4-30 40-44 72-30 28 12 44 40 44 68-20 18-60 18-86 6-20-8-32-24-30-44z" fill="#a8432a"/>
+  <path d="M424 200c10-14 24-10 26 2 12-6 22 4 18 16 12 0 18 12 10 22 8 6 6 18-4 22-10-30-26-50-50-62z" fill="#d3202c"/>
+  <path d="M446 280c10 2 16 14 8 24-10 4-18-4-18-14z" fill="#d3202c"/>
+  <path d="M456 260c18 0 34 12 38 32-16 4-36 0-46-10z" fill="#e9ae48"/><path d="M452 272c14 2 28 8 40 18" stroke="#8a5a1c" stroke-width="3" fill="none"/>
+  <path d="M410 246c8 8 20 8 26 0" stroke="#2a100c" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#b9751f" stroke-width="21"><path d="M296 250c-6 30-18 48-20 78M298 252c4 28 6 50 8 84M300 250c14 24 28 42 36 70"/><path d="M524 246c-10 18-14 32-14 54M528 246c4 20 8 34 12 56M530 244c14 14 26 26 34 44"/></g>
+  <g stroke="#eeb04c" stroke-width="14"><path d="M296 250c-6 30-18 48-20 78M298 252c4 28 6 50 8 84M300 250c14 24 28 42 36 70"/><path d="M524 246c-10 18-14 32-14 54M528 246c4 20 8 34 12 56M530 244c14 14 26 26 34 44"/></g>
+  <path d="M276 330l-3 13M306 338v13M337 322l6 12M510 302l-2 11M540 304l3 11M565 290l7 9" stroke="#f6e3bd" stroke-width="7"/></g>
+  <path d="M136 322c30 40 84 64 126 68" fill="none" stroke="#f3b088" stroke-width="7" stroke-linecap="round" opacity=".55"/>
  </symbol>
 </defs></svg>
 
@@ -200,7 +220,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;a
 
 <main>
 <section class="hero" id="inicio">
- <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Estrada que segue entre morros até o sol nascente, com velas, uma quartinha e um alguidar de barro na beira do caminho">
+ <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Estrada que segue entre morros até o sol nascente, com um padê em alguidar de barro, velas acesas atrás e uma quartinha na beira do caminho">
   <defs>
    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#140607"/><stop offset=".3" stop-color="#3a0a10"/><stop offset=".55" stop-color="#921a16"/><stop offset=".68" stop-color="#d9622a"/></linearGradient>
    <radialGradient id="glow"><stop stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#e8762e" stop-opacity="0"/></radialGradient>
@@ -217,11 +237,11 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;a
   <path d="M1600 660c-160 0-330 40-450 110 20 50-30 80-46 130h496z" fill="#1c080b"/>
   <path d="M1150 770c120-70 290-110 450-110" fill="none" stroke="#c2562c" stroke-width="3"/>
   <path d="M0 690c200-50 400-20 640 70" fill="none" stroke="#7d2a20" stroke-width="3"/>
-  <circle cx="1235" cy="725" r="120" fill="url(#cg)"/><circle cx="1490" cy="700" r="110" fill="url(#cg)"/>
-  <ellipse cx="1350" cy="852" rx="200" ry="14" fill="#0b0304"/>
-  <use href="#jar" x="1352" y="652" width="134" height="201"/><use href="#bowl" x="1160" y="768" width="210" height="88"/>
-  <g fill="#f0e2c8"><path d="M1222 752h26v44h-26zM1478 730h26v116h-26z"/><path d="M1262 764h20v32h-20z" fill="#8e1a1c"/></g>
-  <g fill="#ffd36b"><path class="fl" d="M1235 700c18 24 14 48 0 48s-18-24 0-48z"/><path class="fl" style="animation-delay:-.9s" d="M1272 722c13 18 10 38 0 38s-13-20 0-38z"/><path class="fl" style="animation-delay:-1.6s" d="M1491 676c18 24 14 50 0 50s-18-26 0-50z"/></g>
+  <circle cx="1120" cy="580" r="130" fill="url(#cg)"/><circle cx="1400" cy="580" r="130" fill="url(#cg)"/>
+  <ellipse cx="1300" cy="853" rx="250" ry="15" fill="#0b0304"/>
+  <path d="M1057 806h124c-4 22-20 32-40 32h-44c-20 0-36-10-40-32z" fill="#5d5450"/><ellipse cx="1119" cy="806" rx="62" ry="11" fill="#a79b92"/><ellipse cx="1119" cy="807" rx="52" ry="7" fill="#3a322f"/><path d="M1339 806h124c-4 22-20 32-40 32h-44c-20 0-36-10-40-32z" fill="#5d5450"/><ellipse cx="1401" cy="806" rx="62" ry="11" fill="#a79b92"/><ellipse cx="1401" cy="807" rx="52" ry="7" fill="#3a322f"/><path d="M1080 592h24v216h-24z" fill="#c4161f"/><path d="M1080 690h24v118h-24z" fill="#120a0a"/><path d="M1080 592h7v216h-7z" fill="#fff" opacity=".22"/><path d="M1134 574h24v234h-24z" fill="#f0e2c8"/><path d="M1134 690h24v118h-24z" fill="#120a0a"/><path d="M1134 574h7v234h-7z" fill="#fff" opacity=".22"/><path d="M1362 580h24v228h-24z" fill="#c4161f"/><path d="M1362 692h24v116h-24z" fill="#120a0a"/><path d="M1362 580h7v228h-7z" fill="#fff" opacity=".22"/><path d="M1416 596h24v212h-24z" fill="#f0e2c8"/><path d="M1416 696h24v112h-24z" fill="#120a0a"/><path d="M1416 596h7v212h-7z" fill="#fff" opacity=".22"/>
+  <g fill="#ffd36b"><path class="fl" style="animation-delay:-0.0s" d="M1092 540c18 24 14 49 0 49s-18-25 0-49z"/><path class="fl" style="animation-delay:-0.7s" d="M1146 522c18 24 14 49 0 49s-18-25 0-49z"/><path class="fl" style="animation-delay:-1.4s" d="M1374 528c18 24 14 49 0 49s-18-25 0-49z"/><path class="fl" style="animation-delay:-2.1s" d="M1428 544c18 24 14 49 0 49s-18-25 0-49z"/></g>
+  <use href="#jar" x="1452" y="664" width="126" height="189"/><use href="#pade" x="1055" y="598" width="400" height="262"/>
  </svg>
  <div class="in">
   <p class="kind">Templo de Quimbanda</p>
