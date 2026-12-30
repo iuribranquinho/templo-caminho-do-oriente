@@ -43,6 +43,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:17px}
 
 .hero{position:relative;overflow:hidden;background:#140607;height:max(560px,min(820px,100svh - 68px))}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.fumo{animation:fumo 4s ease-in-out infinite alternate}@keyframes fumo{from{opacity:.65}to{opacity:1;transform:translate(-3px,-6px)}}@media(prefers-reduced-motion:reduce){.fumo{animation:none}}
 .hero .in{position:relative;padding-top:clamp(36px,7vh,88px)}
 .hero p{font-size:clamp(19px,1.8vw,23px);max-width:29ch;margin-top:22px;line-height:1.4}
 .hero .kind{margin:0 0 10px;color:var(--gold);font-weight:500}
@@ -168,8 +169,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;a
  nav{order:3;width:100%;gap:22px}
  html{scroll-padding-top:112px}
  .hero{height:auto;min-height:max(760px,106vw)}
- .hero>svg{inset:auto auto 0 50%;width:max(783px,154vw);height:auto;aspect-ratio:16/9;transform:translateX(-67%)}
- @media(max-width:480px){.hero>svg{left:100%;transform:translateX(-92%)}}
+ .hero>svg{inset:auto 0 0 auto;width:max(783px,154vw);height:auto;aspect-ratio:16/9}
  .ask .in,.items,.temple .in,footer .in{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:420px){.brand{font-size:22px;gap:8px}.brand img{width:38px;height:38px}.bag li{grid-template-columns:56px minmax(0,1fr) auto}.bag li img{width:56px;height:56px}.bag li>.qt{grid-column:2}.bag .btn{width:100%}nav{gap:0 10px;font-size:16px;flex-wrap:wrap}header .btn{padding:8px 13px}.acts .btn{width:100%}}
@@ -179,13 +179,6 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;a
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="cl" x1="0" x2="1"><stop stop-color="#d9764a"/><stop offset=".45" stop-color="#b24e2b"/><stop offset="1" stop-color="#6b2716"/></linearGradient>
- <symbol id="jar" viewBox="0 0 200 300">
-  <path d="M78 74C74 100 28 122 24 172c-3 44 30 84 48 98h56c18-14 51-54 48-98-4-50-50-72-54-98z" fill="url(#cl)"/>
-  <path d="M66 268h68l10 22H56z" fill="#7a2f1a"/><path d="M70 60h60l-6 18H76z" fill="#8a381f"/>
-  <path d="M58 62c0-20 24-26 42-26s42 6 42 26z" fill="url(#cl)"/><circle cx="100" cy="28" r="12" fill="#c96339"/>
-  <path d="M30 152c40 14 100 14 140 0M25 172c44 14 106 14 150 0" fill="none" stroke="#6b2716" stroke-width="4"/>
-  <path d="M46 138c-12 20-12 52-2 76" fill="none" stroke="#f3b088" stroke-width="6" stroke-linecap="round" opacity=".7"/>
- </symbol>
  <symbol id="pade" viewBox="0 0 640 420">
   <path d="M516 180Q566 237 606 262Q581 222 524 172z" fill="#a9532a"/><path d="M512 193Q553 254 590 282Q570 240 520 187z" fill="#c9713a"/><path d="M505 207Q537 265 568 292Q555 253 515 201z" fill="#a9532a"/><path d="M556 212L597 253M547 229L583 273M534 241L562 283" stroke="#2a100c" stroke-width="5" stroke-linecap="round" fill="none"/>
   <path d="M98 268h464c-10 78-96 138-160 138H258c-64 0-150-60-160-138z" fill="url(#cl)"/>
@@ -220,7 +213,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;a
 
 <main>
 <section class="hero" id="inicio">
- <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Estrada que segue entre morros até o sol nascente, com um padê em alguidar de barro, velas acesas atrás e uma quartinha na beira do caminho">
+ <svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Estrada que segue entre morros até o sol nascente, com um padê em alguidar de barro, velas acesas atrás e um copo com bebida e um charuto aceso em cima, na beira do caminho">
   <defs>
    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#140607"/><stop offset=".3" stop-color="#3a0a10"/><stop offset=".55" stop-color="#921a16"/><stop offset=".68" stop-color="#d9622a"/></linearGradient>
    <radialGradient id="glow"><stop stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#e8762e" stop-opacity="0"/></radialGradient>
@@ -237,11 +230,23 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;a
   <path d="M1600 660c-160 0-330 40-450 110 20 50-30 80-46 130h496z" fill="#1c080b"/>
   <path d="M1150 770c120-70 290-110 450-110" fill="none" stroke="#c2562c" stroke-width="3"/>
   <path d="M0 690c200-50 400-20 640 70" fill="none" stroke="#7d2a20" stroke-width="3"/>
-  <circle cx="1120" cy="580" r="130" fill="url(#cg)"/><circle cx="1400" cy="580" r="130" fill="url(#cg)"/>
+  <g transform="translate(-36)"><circle cx="1120" cy="580" r="130" fill="url(#cg)"/><circle cx="1400" cy="580" r="130" fill="url(#cg)"/>
   <ellipse cx="1300" cy="853" rx="250" ry="15" fill="#0b0304"/>
   <path d="M1057 806h124c-4 22-20 32-40 32h-44c-20 0-36-10-40-32z" fill="#5d5450"/><ellipse cx="1119" cy="806" rx="62" ry="11" fill="#a79b92"/><ellipse cx="1119" cy="807" rx="52" ry="7" fill="#3a322f"/><path d="M1339 806h124c-4 22-20 32-40 32h-44c-20 0-36-10-40-32z" fill="#5d5450"/><ellipse cx="1401" cy="806" rx="62" ry="11" fill="#a79b92"/><ellipse cx="1401" cy="807" rx="52" ry="7" fill="#3a322f"/><path d="M1080 592h24v216h-24z" fill="#c4161f"/><path d="M1080 690h24v118h-24z" fill="#120a0a"/><path d="M1080 592h7v216h-7z" fill="#fff" opacity=".22"/><path d="M1134 574h24v234h-24z" fill="#f0e2c8"/><path d="M1134 690h24v118h-24z" fill="#120a0a"/><path d="M1134 574h7v234h-7z" fill="#fff" opacity=".22"/><path d="M1362 580h24v228h-24z" fill="#c4161f"/><path d="M1362 692h24v116h-24z" fill="#120a0a"/><path d="M1362 580h7v228h-7z" fill="#fff" opacity=".22"/><path d="M1416 596h24v212h-24z" fill="#f0e2c8"/><path d="M1416 696h24v112h-24z" fill="#120a0a"/><path d="M1416 596h7v212h-7z" fill="#fff" opacity=".22"/>
   <g fill="#ffd36b"><path class="fl" style="animation-delay:-0.0s" d="M1092 540c18 24 14 49 0 49s-18-25 0-49z"/><path class="fl" style="animation-delay:-0.7s" d="M1146 522c18 24 14 49 0 49s-18-25 0-49z"/><path class="fl" style="animation-delay:-1.4s" d="M1374 528c18 24 14 49 0 49s-18-25 0-49z"/><path class="fl" style="animation-delay:-2.1s" d="M1428 544c18 24 14 49 0 49s-18-25 0-49z"/></g>
-  <use href="#jar" x="1452" y="664" width="126" height="189"/><use href="#pade" x="1055" y="598" width="400" height="262"/>
+  <use href="#pade" x="1055" y="598" width="400" height="262"/>
+  <circle cx="1586" cy="722" r="46" fill="url(#cg)"/>
+  <path d="M1478 734h84l-10 118h-64z" fill="#f3e3cf" opacity=".16"/>
+  <path d="M1482 768h76l-6 74h-64z" fill="#d9962f"/><path d="M1482 768h14l5 74h-13z" fill="#f4c56a" opacity=".7"/><ellipse cx="1520" cy="768" rx="38" ry="6" fill="#f2bd5c"/>
+  <path d="M1488 843h64l-1 9h-62z" fill="#f3e3cf" opacity=".6"/>
+  <path d="M1478 734l10 118h64l10-118" fill="none" stroke="#f3e3cf" stroke-width="3" stroke-linejoin="round" opacity=".75"/>
+  <ellipse cx="1520" cy="734" rx="42" ry="7" fill="none" stroke="#f3e3cf" stroke-width="3" opacity=".85"/>
+  <path d="M1549 752l-7 78" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  <path d="M1470 714h98v18h-98c-12-2-12-16 0-18z" fill="#7a4424"/><path d="M1470 714h98v6h-104c1-3 3-6 6-6z" fill="#a4683c"/>
+  <path d="M1486 714h14v18h-14z" fill="#d9ac4c"/><path d="M1520 720l8 12M1540 714l10 18" stroke="#54290f" stroke-width="2"/>
+  <path d="M1568 714h9v18h-9z" fill="#ff7a22"/><path d="M1577 714c10 2 10 16 0 18z" fill="#c9c0b6"/>
+  <g class="fumo" fill="none" stroke="#e9dfd3" stroke-linecap="round"><path d="M1582 706c-14-22 12-36 0-60s8-38-6-62" stroke-width="6" opacity=".5"/><path d="M1586 700c10-20-10-34 2-56s-12-34-2-58" stroke-width="4" opacity=".3"/></g>
+  </g>
  </svg>
  <div class="in">
   <p class="kind">Templo de Quimbanda</p>
